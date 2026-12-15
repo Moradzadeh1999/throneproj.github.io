@@ -56,11 +56,15 @@ The shared guides show the desktop menus. On Android, the same options are here:
 | --- | --- |
 | `Groups` → `Manage Groups` | Drawer → `Groups` |
 | `Routing` → `Routing Settings` → `Route` tab | Drawer → `Routing` |
+| `Routing` → `Download routing profile` | `Routing` → + → `Built-in profiles` |
+| `Routing` → `Update rule-sets` | `Routing` → `Update` → `Update rule-sets` |
+| `Routing` → `Route lookup` | `Routing` → ⋮ → `Route lookup` |
+| `Routing Settings` → `Routing` → `IP Lists` → `Manage IP lists` | `Routing` → ⋮ → `IP lists` |
 | `Routing Settings` → `Common` tab | `Settings` → `Routing` |
 | `Routing Settings` → `DNS` tab | `Settings` → `DNS` |
 | `Routing Settings` → `Warp` tab | `Settings` → `Routing` → `WARP` |
 | `Settings` → `Tun Settings` | `Settings` → `TUN / VPN` |
 | `Settings` → `Preset Settings` | `Settings` → `Presets` |
 | `Settings` → `Basic Settings` → `Subscription` | `Settings` → `Subscriptions` |
-| `Settings` → `Basic Settings` → `Backup and Restore` | Drawer → `Tools` |
+| `Settings` → `Basic Settings` → `Backup and Restore` | Drawer → `Backup & restore` |
 | `Settings` → `Basic Settings` → `Diagnostics` | `Settings` → `Diagnostics` |

@@ -118,4 +118,4 @@ Xray проверяет сертификаты серверов только п�
 - XDRIVE: выберите `XDRIVE` в поле `Сеть` (Network). Поля находятся в разделах `Настройки XDRIVE` (XDRIVE settings) и `Тонкая настройка XDRIVE` (XDRIVE tuning), а `Секреты` (Secrets) принимает по одному значению на строку.
 - mKCP: выберите `mKCP` в поле `Сеть`. Поля находятся в разделах `Настройки mKCP` (mKCP settings) и `Тонкая настройка mKCP` (mKCP tuning). Для XDNS добавьте маску `xdns` в `Finalmask`.
 - `Настройки` (Settings) → `Ядро` (Core) → `Доверять системным сертификатам в Xray` (Trust system certificates in Xray) доверяет корневым сертификатам, которые поставляются с Android, но не тем, что вы установили сами.
-- Throne для Android сам загружает `geoip.dat` и `geosite.dat`, когда они нужны конфигурации Xray. Источник выбирается в `Настройки` (Settings) → `Ядро` (Core) → `Геоданные Xray` (Xray geo assets).
+- Throne для Android сам загружает `geoip.dat` и `geosite.dat`, когда они нужны конфигурации Xray. Источник выбирается в `Маршрутизация` (Routing) → ⋮ → `Геоданные Xray` (Xray geo assets) (также в `Настройки` (Settings) → `Маршрутизация`).

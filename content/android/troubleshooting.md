@@ -77,7 +77,7 @@ If the provider wants the request to come from one of its servers, choose that s
 | Message | Cause | What to do |
 | --- | --- | --- |
 | "The routing profile is referencing outbounds that no longer exist, consider revising your settings" | A rule sends traffic to a deleted server profile, for example after a subscription update. | Edit the routing profile: rules with a deleted server show "Missing server (#…)". Choose another outbound. |
-| "Unknown rule-set "…" in rule "…" of routing profile "…"" or "The rule-set list is not available. …" | A rule uses a rule-set name that Throne does not know, or the list of names was not downloaded. | In `Routing`, tap `Refresh repository list`, or use the URL of an `.srs` file. |
+| "Unknown rule-set "…" in rule "…" of routing profile "…"" or "The rule-set list is not available. …" | A rule uses a rule-set name that Throne does not know, or the list of names was not downloaded. | In `Routing`, tap + → `Built-in profiles` → `Refresh`, or use the URL of an `.srs` file. |
 | "raw routing profiles are not supported on Android" | You imported a raw routing profile from Throne desktop. | Use a structured or remote routing profile. |
 
 ## WARP errors {#warp}
@@ -92,7 +92,7 @@ See [Cloudflare WARP](@/advanced/warp.md).
 
 ## Update problems {#updates}
 
-- "The download is signed with a different key than this build, …": your copy was not signed with the Throne release key. Create a backup (drawer → `Tools` → `Create backup`), uninstall Throne, install the APK from GitHub and restore the backup.
+- "The download is signed with a different key than this build, …": your copy was not signed with the Throne release key. Create a backup (drawer → `Backup & restore` → `Create backup`), uninstall Throne, install the APK from GitHub and restore the backup.
 - "This update cannot be installed from the app (…). …": tap `Open in browser`, download the APK for your device and install it over the current app.
 - "Could not check for updates": Throne could not reach GitHub. Connect to a working profile and try again.
 - Android cannot install Throne for Android 2.0 or newer over 1.x. See [Upgrading from 1.x or NekoBox](@/android/installation.md#upgrading).
@@ -101,7 +101,7 @@ See [Cloudflare WARP](@/advanced/warp.md).
 
 1. Tailscale and Extra Core profiles do not work on Android, and TLS spoof settings are ignored.
 2. Throne for Android does not import subscription profiles that its core cannot run, for example with a transport that sing-box does not have, or XHTTP on a profile type other than VLESS. `Logs` shows why each one was skipped.
-3. An Xray config with `geoip:` or `geosite:` rules needs `geoip.dat` and `geosite.dat`, which Throne downloads from the `Source` in `Settings` → `Core` → `Xray geo assets`. If the installed file lacks a category that the config needs, choose a source that has it, such as the one your desktop uses.
+3. An Xray config with `geoip:` or `geosite:` rules needs `geoip.dat` and `geosite.dat`, which Throne downloads from the `Source` in `Routing` → ⋮ → `Xray geo assets`. If the installed file lacks a category that the config needs, choose a source that has it, such as the one your desktop uses.
 4. Compare `Settings` → `Presets` and, in `Settings` → `Core`, `Xray VLESS preference` and `Trust system certificates in Xray`. The VLESS preference is applied at import, so update the subscription after you change it. On Android, trusting system certificates does not include certificates that you installed yourself.
 5. To get the same settings as on desktop, restore a desktop backup. See [Moving between desktop and Android](@/guides/backup.md#desktop-android).
 

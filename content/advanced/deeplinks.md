@@ -153,7 +153,7 @@ To create one, right-click profiles → `Share` → `Copy deep link` (`Ctrl+Alt+
 
 Throne for Android handles the same four commands and creates `add` and `route` links. It also accepts `clash://install-config?url=…&name=…` links, which add a subscription like `addsub`; percent-encode the `url` value. The `throne://` scheme is registered when you install the app.
 
-Tap the link in another app, or use `Add profile` → `Import from clipboard` or `Scan QR code` on the `Profiles` screen. QR codes work for all four commands, and `route` and `remoteroute` links also work with `Import` on the `Routing` screen. The differences:
+Tap the link in another app, or use `Add profile` → `Import from clipboard` or `Scan QR code` on the `Profiles` screen. QR codes work for all four commands, and `route` and `remoteroute` links also work with + → `Import from clipboard` or `Scan QR code` on the `Routing` screen. The differences:
 
 - An `add` link tapped in another app asks first. From the clipboard or a QR code, it is imported without asking.
 - Raw routing profiles (`"raw": true`) are refused, and endpoints in a shared routing profile are dropped.

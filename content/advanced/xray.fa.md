@@ -118,4 +118,4 @@ XDRIVE قالب لینک ندارد، چون لینک باید رمزهای فض
 - XDRIVE: در `شبکه` (Network) گزینهٔ `XDRIVE` را انتخاب کنید. فیلدها در `تنظیمات XDRIVE` (XDRIVE settings) و `تنظیم دقیق XDRIVE` (XDRIVE tuning) هستند و `رمزها` (Secrets) در هر خط یک مقدار می‌گیرد.
 - mKCP: در `شبکه` گزینهٔ `mKCP` را انتخاب کنید. فیلدها در `تنظیمات mKCP` (mKCP settings) و `تنظیم دقیق mKCP` (mKCP tuning) هستند. برای XDNS، ماسک `xdns` را در `Finalmask` اضافه کنید.
 - `تنظیمات` (Settings) ← `هسته` (Core) ← `اعتماد به گواهی‌های سیستم در Xray` (Trust system certificates in Xray) به گواهی‌های ریشه‌ای اعتماد می‌کند که همراه Android هستند، نه به گواهی‌هایی که خودتان نصب کرده‌اید.
-- Throne برای Android فایل‌های `geoip.dat` و `geosite.dat` را وقتی یک پیکربندی Xray به آن‌ها نیاز داشته باشد، خودش دانلود می‌کند. منبع آن‌ها را در `تنظیمات` (Settings) ← `هسته` (Core) ← `داده‌های جغرافیایی Xray` (Xray geo assets) انتخاب کنید.
+- Throne برای Android فایل‌های `geoip.dat` و `geosite.dat` را وقتی یک پیکربندی Xray به آن‌ها نیاز داشته باشد، خودش دانلود می‌کند. منبع آن‌ها را در `مسیریابی` (Routing) ← ⋮ ← `داده‌های جغرافیایی Xray` (Xray geo assets) انتخاب کنید (در `تنظیمات` (Settings) ← `مسیریابی` هم هست).

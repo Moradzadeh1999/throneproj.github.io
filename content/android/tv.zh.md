@@ -34,8 +34,8 @@ adb install Throne-2.0.6-armeabi-v7a.apk
 
 - **订阅 URL：** 打开 `分组`（Groups）→ `新建分组`（New group），将 `类型`（Type）设为 `订阅`（Subscription），输入 `URL` 并保存。然后在该分组上按 `更新订阅`（Update subscription），因为新分组不会自动更新。
 - **文本文件：** 将分享链接或订阅 URL 保存到 U 盘上的文本文件中，然后使用 `添加服务器配置`（Add profile）→ `从文件中导入`（Import from file）。
-- **备份：** 在电视上用文件管理器打开来自手机或电脑的 `.thrbackup` 文件，或使用 `工具`（Tools）→ `恢复`（Restore）。参见[在桌面版与 Android 之间迁移](@/guides/backup.zh.md#desktop-android)。
-- **WebDAV：** 从手机（`工具` → `备份到 WebDAV`（Back up to WebDAV））或电脑（`Upload to WebDAV`）上传备份，在电视上的 `工具` → `WebDAV 设置`（WebDAV settings）中填写同一个服务器和同一个文件夹，然后使用 `从 WebDAV 恢复`（Restore from WebDAV）。参见 [WebDAV 备份](@/guides/backup.zh.md#webdav)。
+- **备份：** 在电视上用文件管理器打开来自手机或电脑的 `.thrbackup` 文件，或使用 `备份与恢复`（Backup & restore）→ `恢复`（Restore）。参见[在桌面版与 Android 之间迁移](@/guides/backup.zh.md#desktop-android)。
+- **WebDAV：** 从手机（`备份与恢复` → `备份到 WebDAV`（Back up to WebDAV））或电脑（`Upload to WebDAV`）上传备份，在电视上的 `备份与恢复` → `WebDAV 设置`（WebDAV settings）中填写同一个服务器和同一个文件夹，然后使用 `从 WebDAV 恢复`（Restore from WebDAV）。参见 [WebDAV 备份](@/guides/backup.zh.md#webdav)。
 
 使用 adb 时，还可以在 Throne 中打开 `throne://` 链接或分享链接。如果链接中包含 `&`，请在双引号内再用单引号把它括起来。
 

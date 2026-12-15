@@ -118,4 +118,4 @@ Choose their source in `Settings` → `Basic Settings` → `Core` → `Xray Core
 - XDRIVE: choose `XDRIVE` in `Network`. The fields are in `XDRIVE settings` and `XDRIVE tuning`, and `Secrets` takes one value per line.
 - mKCP: choose `mKCP` in `Network`. The fields are in `mKCP settings` and `mKCP tuning`. For XDNS, add the `xdns` mask in `Finalmask`.
 - `Settings` → `Core` → `Trust system certificates in Xray` trusts the root certificates that come with Android, not the ones that you installed yourself.
-- Throne for Android downloads `geoip.dat` and `geosite.dat` by itself when an Xray config needs them. Choose their source in `Settings` → `Core` → `Xray geo assets`.
+- Throne for Android downloads `geoip.dat` and `geosite.dat` by itself when an Xray config needs them. Choose their source in `Routing` → ⋮ → `Xray geo assets` (also in `Settings` → `Routing`).

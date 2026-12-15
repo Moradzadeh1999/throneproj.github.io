@@ -58,7 +58,7 @@ Uninstalling the old app deletes all its profiles, groups, routing rules and set
 2. Export the profiles that do not come from a subscription: the group's menu → `Export` → `Export to file`. WireGuard, SSH, ShadowTLS, Mieru, chain and custom-config profiles are exported as `sn://` links, which cannot be imported, so note their settings.
 3. If you use Throne desktop with the same profiles, you can instead create a backup there and restore it on the phone. See [Moving between desktop and Android](@/guides/backup.md#desktop-android).
 4. Uninstall the old app and [install](#install) the new one.
-5. Add your subscriptions again (`Add profile` → `Import from clipboard` → `Create new subscription group`), import the exported file (`Add profile` → `Import from file`), or restore the desktop backup (drawer → `Tools` → `Restore`).
+5. Add your subscriptions again (`Add profile` → `Import from clipboard` → `Create new subscription group`), import the exported file (`Add profile` → `Import from file`), or restore the desktop backup (drawer → `Backup & restore` → `Restore`).
 
 The original **NekoBox for Android** has a different package name, so Throne installs next to it. Throne cannot read its data or backups: move your subscriptions by their links.
 
@@ -75,7 +75,7 @@ The connection stops while the app is replaced and starts again afterwards.
 
 In `Settings` → `General` → `Updates`, `Check for updates daily` notifies you of new versions, and `Allow updating to beta versions` also offers pre-releases from the GitHub releases page. Both are off by default.
 
-Android installs an update only when it is signed with the same key as the installed app. A build from another source and a GitHub build therefore cannot update each other. To switch, create a backup (drawer → `Tools` → `Create backup`), uninstall the app, install the other build and restore the backup. For updater errors, see [Update problems](@/android/troubleshooting.md#updates).
+Android installs an update only when it is signed with the same key as the installed app. A build from another source and a GitHub build therefore cannot update each other. To switch, create a backup (drawer → `Backup & restore` → `Create backup`), uninstall the app, install the other build and restore the backup. For updater errors, see [Update problems](@/android/troubleshooting.md#updates).
 
 Throne for Android is not on F-Droid yet ([#37](https://github.com/throneproj/ThroneForAndroid/issues/37)).
 

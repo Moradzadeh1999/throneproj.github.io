@@ -42,7 +42,7 @@ issueها عمومی هستند. پیش از ارسال، نشانی‌های ا
 
 ### Android {#android-logs}
 
-منوی کناری را باز کنید و روی `آمار و اطلاعات` (Logs) بزنید. `پنهان‌کردن داده‌های حساس` (Hide sensitive data) را روشن نگه دارید (پیش‌فرض)، سپس روی `اشتراک‌گذاری گزارش‌ها` (Share logs) یا `ذخیره گزارش‌ها…` (Save logs…) بزنید. برای یک گزارش مفصل، ابتدا `تنظیمات` (Settings) ← `هسته` (Core) ← `سطح ثبت آمار` (Log level) را روی `debug` بگذارید (و برای نمایه‌های Xray، `سطح گزارش Xray` (Xray log level) را هم). [عیب‌یابی Android](@/android/troubleshooting.fa.md#logs) را ببینید.
+منوی کناری را باز کنید و روی `گزارش‌ها` (Logs) بزنید. `پنهان‌کردن داده‌های حساس` (Hide sensitive data) را روشن نگه دارید (پیش‌فرض)، سپس روی `اشتراک‌گذاری گزارش‌ها` (Share logs) یا `ذخیره گزارش‌ها…` (Save logs…) بزنید. برای یک گزارش مفصل، ابتدا `تنظیمات` (Settings) ← `هسته` (Core) ← `سطح ثبت آمار` (Log level) را روی `debug` بگذارید (و برای نمایه‌های Xray، `سطح گزارش Xray` (Xray log level) را هم). [عیب‌یابی Android](@/android/troubleshooting.fa.md#logs) را ببینید.
 
 ## داده‌های تشخیصی {#diagnostics}
 

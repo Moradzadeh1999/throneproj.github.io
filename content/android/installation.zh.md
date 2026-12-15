@@ -58,7 +58,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 2. 导出不是来自订阅的配置：分组菜单 → `导出`（Export）→ `导出到文件`（Export to file）。WireGuard、SSH、ShadowTLS、Mieru、代理链和自定义配置类型的配置会被导出为无法导入的 `sn://` 链接，因此请记下它们的设置。
 3. 如果你在 Throne 桌面版中使用相同的配置，也可以改为在桌面版中创建备份，然后在手机上恢复。参见[在桌面版与 Android 之间迁移](@/guides/backup.zh.md#desktop-android)。
 4. 卸载旧应用，然后[安装](#install)新应用。
-5. 重新添加订阅（`添加服务器配置`（Add profile）→ `从剪切板导入`（Import from clipboard）→ `创建新订阅分组`（Create new subscription group）），导入导出的文件（`添加服务器配置` → `从文件中导入`（Import from file）），或恢复桌面版备份（侧边菜单 → `工具`（Tools）→ `恢复`（Restore））。
+5. 重新添加订阅（`添加服务器配置`（Add profile）→ `从剪切板导入`（Import from clipboard）→ `创建新订阅分组`（Create new subscription group）），导入导出的文件（`添加服务器配置` → `从文件中导入`（Import from file）），或恢复桌面版备份（侧边菜单 → `备份与恢复`（Backup & restore）→ `恢复`（Restore））。
 
 原版 **NekoBox for Android** 的包名不同，因此 Throne 会与它并列安装。Throne 无法读取它的数据或备份：请通过订阅链接迁移你的订阅。
 
@@ -75,7 +75,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 
 在 `设置`（Settings）→ `通用`（General）→ `更新`（Updates）中，`每天检查更新`（Check for updates daily）会通知你有新版本，`允许更新到 Beta 版本`（Allow updating to beta versions）还会提供 GitHub 发布页面上的预发布版本。两者默认关闭。
 
-只有当更新与已安装的应用使用同一个密钥签名时，Android 才会安装它。因此，来自其他来源的版本与来自 GitHub 的版本无法相互更新。要切换版本，请先备份（侧边菜单 → `工具` → `创建备份`（Create backup）），卸载应用，安装另一个版本，然后恢复备份。关于更新程序的错误，请参见[更新问题](@/android/troubleshooting.zh.md#updates)。
+只有当更新与已安装的应用使用同一个密钥签名时，Android 才会安装它。因此，来自其他来源的版本与来自 GitHub 的版本无法相互更新。要切换版本，请先备份（侧边菜单 → `备份与恢复`（Backup & restore）→ `创建备份`（Create backup）），卸载应用，安装另一个版本，然后恢复备份。关于更新程序的错误，请参见[更新问题](@/android/troubleshooting.zh.md#updates)。
 
 Throne for Android 目前尚未上架 F-Droid（[#37](https://github.com/throneproj/ThroneForAndroid/issues/37)）。
 

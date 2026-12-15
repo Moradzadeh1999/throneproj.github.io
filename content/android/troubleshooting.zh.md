@@ -77,7 +77,7 @@ Throne 连接期间，它自己的请求（例如订阅更新）也会遵循你�
 | 消息 | 原因 | 解决方法 |
 | --- | --- | --- |
 | “The routing profile is referencing outbounds that no longer exist, consider revising your settings”（路由配置引用了已不存在的出站，请检查你的设置） | 某条规则把流量发往一个已被删除的服务器配置，例如在订阅更新之后。 | 编辑该路由配置：引用已删除服务器的规则会显示“服务器缺失（#…）”。请选择其他出站。 |
-| “Unknown rule-set "…" in rule "…" of routing profile "…"”（路由配置“…”的规则“…”中有未知的规则集“…”）或“规则集列表不可用。…” | 某条规则使用了 Throne 不认识的规则集名称，或者规则集名称列表尚未下载。 | 在 `路由` 中点按 `刷新仓库列表`（Refresh repository list），或使用 `.srs` 文件的 URL。 |
+| “Unknown rule-set "…" in rule "…" of routing profile "…"”（路由配置“…”的规则“…”中有未知的规则集“…”）或“规则集列表不可用。…” | 某条规则使用了 Throne 不认识的规则集名称，或者规则集名称列表尚未下载。 | 在 `路由` 中点按 + → `内置路由配置`（Built-in profiles）→ `刷新`（Refresh），或使用 `.srs` 文件的 URL。 |
 | “raw routing profiles are not supported on Android”（Android 不支持原始路由配置） | 你导入了来自 Throne 桌面版的原始（raw）路由配置。 | 使用结构化路由配置或远程路由配置。 |
 
 ## WARP 错误 {#warp}
@@ -92,7 +92,7 @@ Throne 连接期间，它自己的请求（例如订阅更新）也会遵循你�
 
 ## 更新问题 {#updates}
 
-- “下载使用了与当前构建不同的密钥签名，…”：你的副本不是用 Throne 发布密钥签名的。请创建备份（侧边菜单 → `工具`（Tools）→ `创建备份`（Create backup）），卸载 Throne，安装 GitHub 上的 APK，然后恢复备份。
+- “下载使用了与当前构建不同的密钥签名，…”：你的副本不是用 Throne 发布密钥签名的。请创建备份（侧边菜单 → `备份与恢复`（Backup & restore）→ `创建备份`（Create backup）），卸载 Throne，安装 GitHub 上的 APK，然后恢复备份。
 - “此更新无法在应用内安装（…）。…”：点按 `在浏览器中打开`（Open in browser），下载适用于你设备的 APK，并将其覆盖安装到当前应用之上。
 - “无法检查更新”：Throne 无法访问 GitHub。请连接到一个可用的配置后重试。
 - Android 无法在 1.x 之上安装 Throne for Android 2.0 或更高版本。参见[从 1.x 或 NekoBox 升级](@/android/installation.zh.md#upgrading)。
@@ -101,7 +101,7 @@ Throne 连接期间，它自己的请求（例如订阅更新）也会遵循你�
 
 1. Tailscale 和额外核心（Extra Core）配置无法在 Android 上工作，TLS 伪装设置也会被忽略。
 2. Throne for Android 不会导入其核心无法运行的订阅配置，例如使用了 sing-box 没有的传输方式，或者在 VLESS 以外的配置类型上使用 XHTTP。`日志`（Logs）会列出每个配置被跳过的原因。
-3. 带有 `geoip:` 或 `geosite:` 规则的 Xray 配置需要 `geoip.dat` 和 `geosite.dat`，Throne 会从 `设置`（Settings）→ `核心`（Core）→ `Xray Geo 资源`（Xray geo assets）中的 `来源`（Source）下载它们。如果已安装的文件不包含配置所需的某个类别，请选择包含该类别的来源，例如你的桌面版使用的来源。
+3. 带有 `geoip:` 或 `geosite:` 规则的 Xray 配置需要 `geoip.dat` 和 `geosite.dat`，Throne 会从 `路由`（Routing）→ ⋮ → `Xray Geo 资源`（Xray geo assets）中的 `来源`（Source）下载它们。如果已安装的文件不包含配置所需的某个类别，请选择包含该类别的来源，例如你的桌面版使用的来源。
 4. 比较 `设置` → `预设`（Presets），以及 `设置` → `核心` 中的 `Xray VLESS 偏好`（Xray VLESS preference）和 `在 Xray 中信任系统证书`（Trust system certificates in Xray）。VLESS 偏好在导入时生效，因此更改后请重新更新订阅。在 Android 上，信任系统证书不包括你自己安装的证书。
 5. 要获得与桌面版相同的设置，请恢复桌面版备份。参见[在桌面版与 Android 之间迁移](@/guides/backup.zh.md#desktop-android)。
 

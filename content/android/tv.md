@@ -34,8 +34,8 @@ To reorder profiles or groups, use `Move up` and `Move down` in their ⋮ menu. 
 
 - **Subscription URL:** open `Groups` → `New group`, set `Type` to `Subscription`, enter the `URL` and save. Then press `Update subscription` on the group, because a new group is not updated by itself.
 - **Text file:** save share links or a subscription URL in a text file on a USB drive, then use `Add profile` → `Import from file`.
-- **Backup:** open a `.thrbackup` file from your phone or computer in a file manager on the TV, or use `Tools` → `Restore`. See [Move between desktop and Android](@/guides/backup.md#desktop-android).
-- **WebDAV:** upload a backup from your phone (`Tools` → `Back up to WebDAV`) or computer (`Upload to WebDAV`), enter the same server and folder in `Tools` → `WebDAV settings` on the TV and use `Restore from WebDAV`. See [WebDAV backups](@/guides/backup.md#webdav).
+- **Backup:** open a `.thrbackup` file from your phone or computer in a file manager on the TV, or use `Backup & restore` → `Restore`. See [Move between desktop and Android](@/guides/backup.md#desktop-android).
+- **WebDAV:** upload a backup from your phone (`Backup & restore` → `Back up to WebDAV`) or computer (`Upload to WebDAV`), enter the same server and folder in `Backup & restore` → `WebDAV settings` on the TV and use `Restore from WebDAV`. See [WebDAV backups](@/guides/backup.md#webdav).
 
 With adb, you can also open a `throne://` or share link in Throne. If the link contains `&`, put it in single quotes inside the double quotes.
 

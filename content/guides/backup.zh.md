@@ -79,7 +79,7 @@ Throne 会根据备份列表检查每个下载的文件。不在列表中的文�
 
 ### Android 上的 WebDAV {#webdav-android}
 
-在 Throne for Android 中，打开 `设置`（Settings）→ `备份与恢复`（Backup & restore）（或侧边菜单中的 `工具`（Tools））。`WebDAV`（WebDAV backup）卡片中有 `备份到 WebDAV`（Back up to WebDAV）、`从 WebDAV 恢复`（Restore from WebDAV）和 `WebDAV 设置`（WebDAV settings）。要与桌面版共享备份，请填写相同的服务器和文件夹：桌面版的 `Folder` 对应这里的 `备份目录`（Backup path）。`备份到 WebDAV` 会上传 `本地`（Local backup）卡片中勾选的部分。
+在 Throne for Android 中，打开 `设置`（Settings）→ `备份与恢复`（Backup & restore）（或侧边菜单中的 `备份与恢复`）。`WebDAV`（WebDAV backup）卡片中有 `备份到 WebDAV`（Back up to WebDAV）、`从 WebDAV 恢复`（Restore from WebDAV）和 `WebDAV 设置`（WebDAV settings）。要与桌面版共享备份，请填写相同的服务器和文件夹：桌面版的 `Folder` 对应这里的 `备份目录`（Backup path）。`备份到 WebDAV` 会上传 `本地`（Local backup）卡片中勾选的部分。
 
 Android 没有用于 WebDAV 的代理选项：在 VPN 模式下，这些请求会像其他应用的流量一样经过 VPN。它也从不忽略 TLS 证书错误。
 

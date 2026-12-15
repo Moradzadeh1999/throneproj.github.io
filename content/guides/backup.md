@@ -79,7 +79,7 @@ Throne checks each download against the backup list. Files that are not in the l
 
 ### WebDAV on Android {#webdav-android}
 
-In Throne for Android, open `Settings` → `Backup & restore` (or `Tools` in the drawer). The `WebDAV backup` card has `Back up to WebDAV`, `Restore from WebDAV` and `WebDAV settings`. To share backups with the desktop, enter the same server and folder: the desktop's `Folder` is `Backup path` here. `Back up to WebDAV` uploads the parts ticked in the `Local backup` card.
+In Throne for Android, open `Settings` → `Backup & restore` (or `Backup & restore` in the drawer). The `WebDAV backup` card has `Back up to WebDAV`, `Restore from WebDAV` and `WebDAV settings`. To share backups with the desktop, enter the same server and folder: the desktop's `Folder` is `Backup path` here. `Back up to WebDAV` uploads the parts ticked in the `Local backup` card.
 
 Android has no proxy option for WebDAV: in VPN mode, the requests go through the VPN like other apps' traffic. It never ignores TLS certificate errors.
 

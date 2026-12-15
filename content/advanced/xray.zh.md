@@ -118,4 +118,4 @@ XDRIVE 没有链接格式，因为链接会带上存储的密钥。请改为导�
 - XDRIVE：在 `传输协议`（Network）中选择 `XDRIVE`。相关字段位于 `XDRIVE 设置`（XDRIVE settings）和 `XDRIVE 调优`（XDRIVE tuning）中，`密钥列表`（Secrets）每行填写一个值。
 - mKCP：在 `传输协议` 中选择 `mKCP`。相关字段位于 `mKCP 设置`（mKCP settings）和 `mKCP 调优`（mKCP tuning）中。对于 XDNS，请在 `Finalmask` 中添加 `xdns` 掩码。
 - `设置`（Settings）→ `核心`（Core）→ `在 Xray 中信任系统证书`（Trust system certificates in Xray）信任 Android 自带的根证书，但不信任你自己安装的证书。
-- Android 版 Throne 会在 Xray 配置需要时自动下载 `geoip.dat` 和 `geosite.dat`。在 `设置`（Settings）→ `核心`（Core）→ `Xray Geo 资源`（Xray geo assets）中选择来源。
+- Android 版 Throne 会在 Xray 配置需要时自动下载 `geoip.dat` 和 `geosite.dat`。在 `路由`（Routing）→ ⋮ → `Xray Geo 资源`（Xray geo assets）中选择来源（也可在 `设置`（Settings）→ `路由` 中选择）。
