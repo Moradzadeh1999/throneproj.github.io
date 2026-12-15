@@ -69,7 +69,7 @@ Right-click the `Test Result` header to choose what the column shows (`Exit IP`,
 
 To filter the list, press `Ctrl+F` and type in the field under `Type`, `Address` or `Name`, or in `Filter by country or service...` under `Test Result`. In the `Address` field, `port=443` shows the profiles on port 443 and `port=1000:2000` those on ports 1000 to 2000. Press `Ctrl+F` again to hide and clear the fields.
 
-The `Test Result` field takes country codes from the exit IP test, such as `DE`, and the names or categories of the services of a [service check](#service-check): `gemini` shows the profiles on which Gemini works, and `!netflix` those on which Netflix is refused. All words must match, so `DE gemini` shows the German profiles on which Gemini works.
+The `Test Result` field takes country codes from the exit IP test, such as `DE`, and the names or categories of the services of a [service check](#service-check): `gemini` shows the profiles on which Gemini works, `=netflix` those on which Netflix is fully available, and `!netflix` those on which Netflix is refused. All words must match, so `DE gemini` shows the German profiles on which Gemini works.
 
 ### Pin profiles {#pin}
 

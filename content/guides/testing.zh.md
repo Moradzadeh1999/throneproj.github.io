@@ -69,7 +69,7 @@ Throne 会逐个测试配置档。如果包含了 `速度`（Speed），`测试�
 
 要筛选列表，请按 `Ctrl+F`，然后在 `类型`（Type）、`地址`（Address）或 `名称`（Name）列标题下方的字段中输入，或在 `测试结果`（Test Result）下方的 `按国家或服务筛选...`（Filter by country or service...）中输入。在 `地址`（Address）字段中，`port=443` 显示端口为 443 的配置档，`port=1000:2000` 显示端口在 1000 到 2000 之间的配置档。再次按 `Ctrl+F` 会隐藏并清空这些字段。
 
-`测试结果` 字段接受来自出口 IP 测试的国家代码（例如 `DE`），以及[服务检查](#service-check)中服务的名称或类别：`gemini` 显示 Gemini 可用的配置档，`!netflix` 显示 Netflix 拒绝访问的配置档。所有词都必须匹配，因此 `DE gemini` 显示 Gemini 可用的德国配置档。
+`测试结果` 字段接受来自出口 IP 测试的国家代码（例如 `DE`），以及[服务检查](#service-check)中服务的名称或类别：`gemini` 显示 Gemini 可用的配置档，`=netflix` 显示 Netflix 完全可用的配置档，`!netflix` 显示 Netflix 拒绝访问的配置档。所有词都必须匹配，因此 `DE gemini` 显示 Gemini 可用的德国配置档。
 
 ### 置顶配置档 {#pin}
 
