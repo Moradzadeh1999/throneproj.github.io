@@ -62,7 +62,7 @@ GitHub 上的 issue 都是公开的。发布之前，请从日志、截图和配
 | 项目 | 在哪里找到 |
 | --- | --- |
 | Throne 版本 | `程序`（Program）→ `关于`（About），可在其中复制所有组件的版本。Android：`关于`（About）。 |
-| 安装类型 | ZIP、Windows 安装程序、`.deb`、`.rpm`、安装脚本、软件源或包管理器，以及你是否使用[无界面 Throne](@/headless/_index.zh.md)。 |
+| 安装类型 | ZIP、Windows 安装程序、`.deb`、`.rpm`、安装脚本、软件源、包管理器或从源码构建，以及你是否使用[无界面 Throne](@/headless/_index.zh.md)。 |
 | 模式 | `Tun 模式`（Tun mode）、`系统代理`（System proxy）或两者都开启，以及[断网保护（kill switch）](@/advanced/kill_switch.zh.md)是否开启。 |
 | 配置档类型 | `类型`（Type）列，例如 `VLESS (Xray)`。不要提供链接。 |
 

@@ -61,7 +61,7 @@ toc = true
 | [APT 软件源](#apt-repository)和 [RPM 软件源](#rpm-repository) | 与上面相同的软件包，由你的包管理器保持更新 |
 | [从源码构建](#build-linux) | 使用系统 Qt 的 Throne |
 
-ZIP 文件、安装脚本、软件包以及软件源都自带一份 Qt，需要 glibc 2.28 或更高版本：Debian 10、Ubuntu 20.04、RHEL 8（以及 AlmaLinux 或 Rocky Linux 8）、Raspberry Pi OS（64 位）bullseye 或更新的系统。如果想改用发行版自带的 Qt 6，例如为了使用桌面环境的 Qt 主题，请[从源码构建 Throne](#build-linux)。
+ZIP 文件、安装脚本、软件包以及软件源都自带一份 Qt，需要 glibc 2.28 或更高版本：Debian 10、Ubuntu 20.04、RHEL 8（以及 AlmaLinux 或 Rocky Linux 8）、Raspberry Pi OS（64 位）bullseye 或更新的系统。这些版本自带的 Qt 包含 IBus 输入法和 Compose 键的输入法插件，可在 X11 下使用，但不包含 fcitx 插件。如果想改用发行版自带的 Qt 6，例如为了使用桌面环境的 Qt 主题或 fcitx，请[从源码构建 Throne](#build-linux)。
 
 {% alert_warning() %}
 不要使用 `sudo` 或以 root 身份启动 Throne。为了使用 Tun 模式，Throne 只会为其核心授予 root 权限，并通过 `pkexec` 请求输入你的密码。参见 [Tun 模式](@/guides/tun_mode.zh.md#privileges)。
@@ -99,7 +99,7 @@ sudo apt install ./Throne-x.x.x-debian-amd64.deb
 sudo dnf install ./Throne-x.x.x-fedora-amd64.rpm
 ```
 
-这两种软件包都会将 Throne 安装到 `/opt/Throne`，并将你的数据保存在 `~/.config/Throne` 中。要通过包管理器获取更新，请改用软件源。
+这两种软件包都会将 Throne 安装到 `/opt/Throne`，并将你的数据保存在 `~/.config/Throne` 中。`apt` 和 `dnf` 还会安装 Throne 所需的系统库；ZIP 版和安装脚本则使用你的系统中已有的库。要通过包管理器获取更新，请改用软件源。
 
 ### APT 软件源 {#apt-repository}
 

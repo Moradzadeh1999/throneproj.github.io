@@ -62,7 +62,7 @@ Use the issue template and fill in every field:
 | Item | Where to find it |
 | --- | --- |
 | Throne version | `Program` → `About`, which lets you copy all component versions. On Android: `About`. |
-| Installation type | ZIP, Windows installer, `.deb`, `.rpm`, install script, repository or package manager, and whether you use [headless Throne](@/headless/_index.md). |
+| Installation type | ZIP, Windows installer, `.deb`, `.rpm`, install script, repository, package manager or a build from source, and whether you use [headless Throne](@/headless/_index.md). |
 | Mode | `Tun mode`, `System proxy` or both, and whether the [kill switch](@/advanced/kill_switch.md) is on. |
 | Profile type | The `Type` column, for example `VLESS (Xray)`. Not the link. |
 

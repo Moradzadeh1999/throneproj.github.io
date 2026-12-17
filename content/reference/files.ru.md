@@ -37,7 +37,7 @@ Throne хранит ваши данные в папке с именем `config`
 | ZIP для Windows или Linux | `config` в распакованной папке `Throne` (портативный режим) |
 | Установщик Windows, для текущего пользователя (по умолчанию) | `config` в папке установки (портативный режим), по умолчанию `%LOCALAPPDATA%\Throne\config` |
 | Установщик Windows, для всех пользователей | `%LOCALAPPDATA%\Throne\config` каждого пользователя |
-| `.deb`, `.rpm` или скрипт установки для Linux | `~/.config/Throne/config` или `$XDG_CONFIG_HOME/Throne/config`, если задана переменная `XDG_CONFIG_HOME` |
+| `.deb`, `.rpm`, скрипт установки для Linux или `make install` | `~/.config/Throne/config` или `$XDG_CONFIG_HOME/Throne/config`, если задана переменная `XDG_CONFIG_HOME` |
 | macOS | `~/Library/Preferences/Throne/config` |
 
 - Портативная копия, запущенная с `-appdata`, использует папку пользователя (`%LOCALAPPDATA%\Throne\config` в Windows, `~/.config/Throne/config` в Linux). Если она не может записывать в собственную папку, например в `Program Files`, она сама переключается туда: один раз копирует существующую папку `config` и дальше использует папку пользователя, даже если запустить её от имени администратора.

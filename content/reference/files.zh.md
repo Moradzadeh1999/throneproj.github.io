@@ -37,7 +37,7 @@ Throne 将你的数据保存在一个名为 `config` 的文件夹中。`设置`�
 | Windows 或 Linux ZIP | 解压出的 `Throne` 文件夹中的 `config`（便携） |
 | Windows 安装程序，为当前用户安装（默认） | 安装文件夹中的 `config`（便携），默认为 `%LOCALAPPDATA%\Throne\config` |
 | Windows 安装程序，为所有用户安装 | 每个用户各自的 `%LOCALAPPDATA%\Throne\config` |
-| Linux `.deb`、`.rpm` 或安装脚本 | `~/.config/Throne/config`；如果你设置了 `XDG_CONFIG_HOME`，则为 `$XDG_CONFIG_HOME/Throne/config` |
+| Linux `.deb`、`.rpm`、安装脚本或 `make install` | `~/.config/Throne/config`；如果你设置了 `XDG_CONFIG_HOME`，则为 `$XDG_CONFIG_HOME/Throne/config` |
 | macOS | `~/Library/Preferences/Throne/config` |
 
 - 便携版以 `-appdata` 启动时会使用用户专属文件夹：Windows 上为 `%LOCALAPPDATA%\Throne\config`，Linux 上为 `~/.config/Throne/config`。如果它无法写入自己的文件夹（例如位于 `Program Files` 中），也会自动切换过去：只复制一次现有的 `config` 文件夹，此后即使你以管理员身份运行，也会继续使用这个用户专属文件夹。

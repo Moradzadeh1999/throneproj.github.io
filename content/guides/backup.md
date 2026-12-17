@@ -126,6 +126,7 @@ The one-click `Update` works only for ZIP copies and the Windows installer, and 
 | Windows installer, all users | `Update` from an administrator account (Windows asks to confirm), or run the new installer. |
 | `.deb` or `.rpm` package | Install the new package. |
 | Linux install script | Run the script again. |
+| `make install` | Run `git pull`, `make` and `sudo make install` again. |
 | macOS | Replace `Throne.app` with the new version. See [Installation](@/get_started/installation.md#macos). |
 | WinGet, Scoop, AUR, Nix, Homebrew, or the APT or RPM repository | Use the package manager. See [Package managers](@/get_started/installation.md#package-managers). |
 

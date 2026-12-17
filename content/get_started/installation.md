@@ -61,7 +61,7 @@ Your data is kept in your user folder, so you can replace `Throne.app` without l
 | [APT repository](#apt-repository) and [RPM repository](#rpm-repository) | The same packages, kept up to date by your package manager |
 | [Build from source](#build-linux) | Throne with the Qt of your system |
 
-The ZIP, the install script, the packages and the repositories include their own copy of Qt and need glibc 2.28 or newer: Debian 10, Ubuntu 20.04, RHEL 8 (and AlmaLinux or Rocky Linux 8), Raspberry Pi OS (64-bit) bullseye or newer. To use the Qt 6 of your distribution instead, for example for the Qt theme of your desktop, [build Throne from source](#build-linux).
+The ZIP, the install script, the packages and the repositories include their own copy of Qt and need glibc 2.28 or newer: Debian 10, Ubuntu 20.04, RHEL 8 (and AlmaLinux or Rocky Linux 8), Raspberry Pi OS (64-bit) bullseye or newer. Their Qt includes the input-method plugins for IBus and the compose key, which work under X11, but not the one for fcitx. To use the Qt 6 of your distribution instead, for example for the Qt theme of your desktop or for fcitx, [build Throne from source](#build-linux).
 
 {% alert_warning() %}
 Do not start Throne with `sudo` or as root. For Tun mode, Throne gives root rights only to its core and asks for your password through `pkexec`. See [Tun Mode](@/guides/tun_mode.md#privileges).
@@ -99,7 +99,7 @@ sudo apt install ./Throne-x.x.x-debian-amd64.deb
 sudo dnf install ./Throne-x.x.x-fedora-amd64.rpm
 ```
 
-Both packages install Throne to `/opt/Throne` and keep your data in `~/.config/Throne`. To get updates through your package manager, use a repository instead.
+Both packages install Throne to `/opt/Throne` and keep your data in `~/.config/Throne`. `apt` and `dnf` also install the system libraries that Throne needs; the ZIP and the install script use the ones already on your system. To get updates through your package manager, use a repository instead.
 
 ### APT repository {#apt-repository}
 

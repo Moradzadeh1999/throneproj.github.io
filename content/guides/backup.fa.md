@@ -126,6 +126,7 @@ Android برای WebDAV گزینهٔ پروکسی ندارد: در حالت VPN�
 | نصب‌کنندهٔ Windows، همهٔ کاربران | `به‌روزرسانی` از یک حساب کاربری مدیر (Windows درخواست تأیید می‌کند)، یا نصب‌کنندهٔ جدید را اجرا کنید. |
 | بستهٔ `.deb` یا `.rpm` | بستهٔ جدید را نصب کنید. |
 | اسکریپت نصب Linux | اسکریپت را دوباره اجرا کنید. |
+| `make install` | `git pull`، `make` و `sudo make install` را دوباره اجرا کنید. |
 | macOS | `Throne.app` را با نسخهٔ جدید جایگزین کنید. [نصب](@/get_started/installation.fa.md#macos) را ببینید. |
 | WinGet، Scoop، AUR، Nix، Homebrew، یا مخزن APT یا RPM | از مدیر بسته استفاده کنید. [مدیران بسته](@/get_started/installation.fa.md#package-managers) را ببینید. |
 

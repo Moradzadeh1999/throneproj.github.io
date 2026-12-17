@@ -81,7 +81,7 @@ Throne فایل‌های JSON مربوط به sing-box و Xray را به یک ن
 
 ## آیا Throne می‌تواند از Qt سیستم من استفاده کند؟ {#system-qt}
 
-فایل ZIP، بسته‌های `.deb` و `.rpm` و مخزن‌ها نسخهٔ خودشان از Qt را همراه دارند، بنابراین روی همهٔ توزیع‌ها از Debian 10 و Ubuntu 20.04 به بعد یکسان اجرا می‌شوند. تا نسخهٔ 1.4.6 بسته‌های `-system-qt` هم وجود داشتند. اکنون اگر می‌خواهید Throne از Qt 6 توزیع شما استفاده کند، برای مثال برای پوستهٔ Qt محیط دسکتاپ شما، [Throne را از سورس بسازید](@/get_started/installation.fa.md#build-linux).
+فایل ZIP، بسته‌های `.deb` و `.rpm` و مخزن‌ها نسخهٔ خودشان از Qt را همراه دارند، بنابراین روی همهٔ توزیع‌ها از Debian 10 و Ubuntu 20.04 به بعد یکسان اجرا می‌شوند. Qt همراه آن‌ها پلاگین‌های روش ورودی IBus و کلید Compose را دارد که در X11 کار می‌کنند، اما پلاگین fcitx را ندارد. تا نسخهٔ 1.4.6 بسته‌های `-system-qt` هم وجود داشتند. اکنون اگر می‌خواهید Throne از Qt 6 توزیع شما استفاده کند، برای مثال برای پوستهٔ Qt محیط دسکتاپ شما یا برای fcitx، [Throne را از سورس بسازید](@/get_started/installation.fa.md#build-linux).
 
 ## کدام بسته‌ها رسمی هستند؟ {#third-party-packages}
 
@@ -90,7 +90,7 @@ Throne فایل‌های JSON مربوط به sing-box و Xray را به یک ن
 ## برای Windows 7، macOS قدیمی، یک سیستم Linux قدیمی یا پردازندهٔ قدیمی به کدام بیلد نیاز دارم؟ {#old-systems}
 
 - **Windows 7 SP1 و Windows 8:** `windowslegacy64.zip` (64 بیتی)، `windows32.zip` (32 بیتی)، یا نصب‌کنندهٔ universal که خودش بیلد legacy را انتخاب می‌کند.
-- **Mac با پردازندهٔ Intel و macOS 11 تا 14.3:** `macoslegacy-amd64.zip`. نسخه‌های قدیمی‌تر macOS پشتیبانی نمی‌شوند.
+- **Mac با پردازندهٔ Intel و macOS 11 تا 14.3:** `macoslegacy-amd64.zip`. نسخه‌های قدیمی‌تر macOS پشتیبانی نمی‌شوند: 1.4.6 آخرین نسخه برای macOS 10.15 است.
 - **توزیع‌های قدیمی‌تر Linux** (Debian 10، Ubuntu 20.04، RHEL 8): هر بیلد Linux، اسکریپت نصب یا مخزن‌ها.
 - **پردازنده‌های بدون SSE4.2:** در Windows، `windowslegacy64.zip`. بیلدهای Linux به SSE4.2 نیاز ندارند ([#845](https://github.com/throneproj/Throne/issues/845)).
 

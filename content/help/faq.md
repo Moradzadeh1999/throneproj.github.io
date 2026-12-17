@@ -81,7 +81,7 @@ They come from the [throneproj/routeprofiles](https://github.com/throneproj/rout
 
 ## Can Throne use the Qt of my system? {#system-qt}
 
-The ZIP, the `.deb` and `.rpm` packages and the repositories include their own Qt, so they run the same on every distribution from Debian 10 and Ubuntu 20.04 on. Up to 1.4.6 there were also `-system-qt` packages. To use the Qt 6 of your distribution now, for example for the Qt theme of your desktop, [build Throne from source](@/get_started/installation.md#build-linux).
+The ZIP, the `.deb` and `.rpm` packages and the repositories include their own Qt, so they run the same on every distribution from Debian 10 and Ubuntu 20.04 on. Their Qt includes the input-method plugins for IBus and the compose key, which work under X11, but not the one for fcitx. Up to 1.4.6 there were also `-system-qt` packages. To use the Qt 6 of your distribution now, for example for the Qt theme of your desktop or for fcitx, [build Throne from source](@/get_started/installation.md#build-linux).
 
 ## Which packages are official? {#third-party-packages}
 
@@ -90,7 +90,7 @@ The official ones are the files on the [GitHub releases page](https://github.com
 ## Which build do I need for Windows 7, old macOS, an old Linux system or an old processor? {#old-systems}
 
 - **Windows 7 SP1 and 8:** `windowslegacy64.zip` (64-bit), `windows32.zip` (32-bit), or the universal installer, which picks the legacy build by itself.
-- **Intel Macs on macOS 11 to 14.3:** `macoslegacy-amd64.zip`. Older macOS versions are not supported.
+- **Intel Macs on macOS 11 to 14.3:** `macoslegacy-amd64.zip`. Older macOS versions are not supported: 1.4.6 is the last version for macOS 10.15.
 - **Older Linux distributions** (Debian 10, Ubuntu 20.04, RHEL 8): any Linux build, the install script or the repositories.
 - **Processors without SSE4.2:** `windowslegacy64.zip` on Windows. The Linux builds do not need SSE4.2 ([#845](https://github.com/throneproj/Throne/issues/845)).
 

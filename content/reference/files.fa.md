@@ -37,7 +37,7 @@ Throne داده‌های شما را در پوشه‌ای به نام `config` �
 | فایل ZIP برای Windows یا Linux | `config` در پوشهٔ `Throne` استخراج‌شده (قابل‌حمل) |
 | نصب‌کنندهٔ Windows، برای کاربر فعلی (پیش‌فرض) | `config` در پوشهٔ نصب (قابل‌حمل)، که به‌طور پیش‌فرض `%LOCALAPPDATA%\Throne\config` است |
 | نصب‌کنندهٔ Windows، برای همهٔ کاربران | `%LOCALAPPDATA%\Throne\config` هر کاربر |
-| بستهٔ `.deb` یا `.rpm` یا اسکریپت نصب Linux | `~/.config/Throne/config`، یا اگر `XDG_CONFIG_HOME` را تنظیم کرده باشید، `$XDG_CONFIG_HOME/Throne/config` |
+| بستهٔ `.deb` یا `.rpm`، اسکریپت نصب Linux یا `make install` | `~/.config/Throne/config`، یا اگر `XDG_CONFIG_HOME` را تنظیم کرده باشید، `$XDG_CONFIG_HOME/Throne/config` |
 | macOS | `~/Library/Preferences/Throne/config` |
 
 - نسخهٔ قابل‌حمل وقتی با `-appdata` اجرا شود، از پوشهٔ مخصوص کاربر استفاده می‌کند: `%LOCALAPPDATA%\Throne\config` در Windows و `~/.config/Throne/config` در Linux. اگر نتواند در پوشهٔ خودش بنویسد (برای مثال در `Program Files`)، خودبه‌خود به آنجا می‌رود: یک بار پوشهٔ `config` موجود را کپی می‌کند و پس از آن، حتی اگر آن را با دسترسی مدیر (administrator) اجرا کنید، همچنان از پوشهٔ مخصوص کاربر استفاده می‌کند.

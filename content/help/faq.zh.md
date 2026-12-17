@@ -81,7 +81,7 @@ Throne 会将 sing-box 和 Xray 的 JSON 拆分为每个服务器一个配置档
 
 ## Throne 能使用系统的 Qt 吗？ {#system-qt}
 
-ZIP 版、`.deb` 和 `.rpm` 软件包以及软件源都自带一份 Qt，因此从 Debian 10 和 Ubuntu 20.04 起，它们在每个发行版上的运行方式都相同。1.4.6 及更早的版本还提供 `-system-qt` 软件包。现在如果想使用你的发行版提供的 Qt 6，例如为了使用桌面环境的 Qt 主题，请[从源码构建 Throne](@/get_started/installation.zh.md#build-linux)。
+ZIP 版、`.deb` 和 `.rpm` 软件包以及软件源都自带一份 Qt，因此从 Debian 10 和 Ubuntu 20.04 起，它们在每个发行版上的运行方式都相同。这些版本自带的 Qt 包含 IBus 输入法和 Compose 键的输入法插件，可在 X11 下使用，但不包含 fcitx 插件。1.4.6 及更早的版本还提供 `-system-qt` 软件包。现在如果想使用你的发行版提供的 Qt 6，例如为了使用桌面环境的 Qt 主题或 fcitx，请[从源码构建 Throne](@/get_started/installation.zh.md#build-linux)。
 
 ## 哪些软件包是官方的？ {#third-party-packages}
 
@@ -90,7 +90,7 @@ ZIP 版、`.deb` 和 `.rpm` 软件包以及软件源都自带一份 Qt，因此�
 ## Windows 7、旧版 macOS、旧版 Linux 或旧处理器需要哪个版本？ {#old-systems}
 
 - **Windows 7 SP1 和 Windows 8：** `windowslegacy64.zip`（64 位）、`windows32.zip`（32 位），或会自动选择 legacy 版本的通用安装程序。
-- **运行 macOS 11 至 14.3 的 Intel Mac：** `macoslegacy-amd64.zip`。更旧的 macOS 版本不受支持。
+- **运行 macOS 11 至 14.3 的 Intel Mac：** `macoslegacy-amd64.zip`。更旧的 macOS 版本不受支持：1.4.6 是支持 macOS 10.15 的最后一个版本。
 - **旧版 Linux 发行版**（Debian 10、Ubuntu 20.04、RHEL 8）：任意 Linux 版本、安装脚本或软件源。
 - **不支持 SSE4.2 的处理器：** Windows 上使用 `windowslegacy64.zip`。Linux 版本不需要 SSE4.2（[#845](https://github.com/throneproj/Throne/issues/845)）。
 

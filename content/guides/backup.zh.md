@@ -126,6 +126,7 @@ Android 没有用于 WebDAV 的代理选项：在 VPN 模式下，这些请求�
 | Windows 安装程序，所有用户 | 在管理员账户中使用 `更新`（Windows 会要求确认），或运行新的安装程序。 |
 | `.deb` 或 `.rpm` 软件包 | 安装新的软件包。 |
 | Linux 安装脚本 | 再次运行该脚本。 |
+| `make install` | 再次运行 `git pull`、`make` 和 `sudo make install`。 |
 | macOS | 用新版本替换 `Throne.app`。参见[安装](@/get_started/installation.zh.md#macos)。 |
 | WinGet、Scoop、AUR、Nix、Homebrew，或 APT、RPM 仓库 | 使用包管理器更新。参见[包管理器](@/get_started/installation.zh.md#package-managers)。 |
 

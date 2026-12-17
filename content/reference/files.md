@@ -37,7 +37,7 @@ Throne keeps your data in a folder named `config`. `Settings` → `Open config f
 | Windows or Linux ZIP | `config` in the unpacked `Throne` folder (portable) |
 | Windows installer, for the current user (default) | `config` in the install folder (portable), by default `%LOCALAPPDATA%\Throne\config` |
 | Windows installer, for all users | `%LOCALAPPDATA%\Throne\config` of each user |
-| Linux `.deb`, `.rpm` or install script | `~/.config/Throne/config`, or `$XDG_CONFIG_HOME/Throne/config` if you set `XDG_CONFIG_HOME` |
+| Linux `.deb`, `.rpm`, install script or `make install` | `~/.config/Throne/config`, or `$XDG_CONFIG_HOME/Throne/config` if you set `XDG_CONFIG_HOME` |
 | macOS | `~/Library/Preferences/Throne/config` |
 
 - A portable copy uses the per-user folder (`%LOCALAPPDATA%\Throne\config` on Windows, `~/.config/Throne/config` on Linux) when it starts with `-appdata`. It also switches there by itself when it cannot write to its own folder, such as in `Program Files`: it copies the existing `config` once and keeps using the per-user folder, even when you run it as administrator.

@@ -126,6 +126,7 @@ Throne сверяет каждую скачанную копию со списк
 | Установщик Windows, все пользователи | `Обновить` из учетной записи администратора (Windows попросит подтверждения) или запустите новый установщик. |
 | Пакет `.deb` или `.rpm` | Установите новый пакет. |
 | Скрипт установки для Linux | Запустите скрипт ещё раз. |
+| `make install` | Снова выполните `git pull`, `make` и `sudo make install`. |
 | macOS | Замените `Throne.app` новой версией. См. [Установка](@/get_started/installation.ru.md#macos). |
 | WinGet, Scoop, AUR, Nix, Homebrew или репозиторий APT или RPM | Используйте менеджер пакетов. См. [Менеджеры пакетов](@/get_started/installation.ru.md#package-managers). |
 
