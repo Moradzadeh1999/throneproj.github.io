@@ -127,8 +127,8 @@ Get-ChildItem 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\
 
 ### Throne не запускается {#no-start}
 
-- **«Incompatible processor. This Qt build requires the following features: sse4.2 popcnt»** (несовместимый процессор): в Windows используйте `windowslegacy64.zip`, в Linux — пакет `-system-qt` ([FAQ](@/help/faq.ru.md#old-systems)).
-- **Linux: `Could not load the Qt platform plugin "xcb"`**: если Throne использует Qt вашей системы, установите `libxcb-cursor0` (Debian, Ubuntu) или `xcb-util-cursor` (Fedora, RHEL) ([#1096](https://github.com/throneproj/Throne/issues/1096)). Если ошибка появляется с ZIP-файлом или обычным пакетом, используйте пакет `-system-qt`; он помогает и при других ошибках Qt.
+- **«Incompatible processor. This Qt build requires the following features: sse4.2 popcnt»** (несовместимый процессор): в Windows используйте `windowslegacy64.zip`. В Linux обновите Throne: сборки для Linux больше не требуют SSE4.2 ([FAQ](@/help/faq.ru.md#old-systems)).
+- **Linux: `Could not load the Qt platform plugin "xcb"`**: если Throne [собран с Qt вашей системы](@/get_started/installation.ru.md#build-linux), установите `libxcb-cursor0` (Debian, Ubuntu) или `xcb-util-cursor` (Fedora, RHEL) ([#1096](https://github.com/throneproj/Throne/issues/1096)). Если ошибка появляется с ZIP-файлом или пакетом, запустите Throne из терминала, задав переменную окружения `QT_DEBUG_PLUGINS=1`: в выводе будет указана недостающая библиотека, которую можно установить через менеджер пакетов.
 - **macOS: «Throne is damaged and can't be opened»** (Throne повреждён, и его не удаётся открыть): Throne не подписан сертификатом Apple. Переместите `Throne.app` в `/Applications`, снимите флаг карантина в приложении `Терминал` (Terminal) и снова откройте Throne:
 
   ```bash

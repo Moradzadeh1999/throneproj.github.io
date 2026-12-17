@@ -79,9 +79,9 @@ Throne разбивает JSON-конфигурации sing-box и Xray на п
 
 Из репозитория [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles), где также хранится список встроенных наборов правил `geoip-…` и `geosite-…`. Сами файлы наборов правил берутся из таких проектов, как MetaCubeX meta-rules-dat, Chocolate4U Iran-sing-box-rules и runetfreedom russia-v2ray-rules-dat. См. [Маршрутизация](@/guides/routing.ru.md#download-profiles).
 
-## Чем отличаются пакеты `.deb`? {#deb-variants}
+## Может ли Throne использовать Qt моей системы? {#system-qt}
 
-Обычный `.deb` содержит собственную копию Qt и работает в Debian 10, Ubuntu 20.04 или новее. Пакет `-system-qt.deb` использует Qt 6 вашего дистрибутива, и ему нужен Debian 12, Ubuntu 22.04 или новее. Начните с обычного пакета и используйте `system-qt`, если он не запускается, например на процессорах без SSE4.2 ([#845](https://github.com/throneproj/Throne/issues/845)). Такая же пара есть для arm64 и в виде `.rpm`; см. [Установка](@/get_started/installation.ru.md#linux).
+ZIP-файл, пакеты `.deb` и `.rpm`, а также репозитории содержат собственную копию Qt, поэтому одинаково работают во всех дистрибутивах, начиная с Debian 10 и Ubuntu 20.04. До версии 1.4.6 включительно выпускались также пакеты `-system-qt`. Теперь, чтобы использовать Qt 6 вашего дистрибутива, например ради темы Qt вашего рабочего стола, [соберите Throne из исходного кода](@/get_started/installation.ru.md#build-linux).
 
 ## Какие пакеты официальные? {#third-party-packages}
 
@@ -91,7 +91,7 @@ Throne разбивает JSON-конфигурации sing-box и Xray на п
 
 - **Windows 7 SP1 и Windows 8:** `windowslegacy64.zip` (64-битная система), `windows32.zip` (32-битная) или универсальный установщик, который сам выберет legacy-сборку.
 - **Mac с процессором Intel и macOS с 11 по 14.3:** `macoslegacy-amd64.zip`. Более старые версии macOS не поддерживаются.
-- **Старые дистрибутивы Linux** (Debian 10, Ubuntu 20.04, RHEL 8): ZIP-файл, установочный скрипт или обычные пакеты. Пакетам `-system-qt` и репозиториям нужен Debian 12, Ubuntu 22.04, RHEL 9 или новее.
-- **Процессоры без SSE4.2:** `windowslegacy64.zip` в Windows, пакет `-system-qt` в Linux ([#845](https://github.com/throneproj/Throne/issues/845)).
+- **Старые дистрибутивы Linux** (Debian 10, Ubuntu 20.04, RHEL 8): любая сборка для Linux, установочный скрипт или репозитории.
+- **Процессоры без SSE4.2:** `windowslegacy64.zip` в Windows. Сборки для Linux не требуют SSE4.2 ([#845](https://github.com/throneproj/Throne/issues/845)).
 
 В таблице на [странице загрузок](@/downloads.ru.md) указаны минимальные требования к системе для каждого файла.

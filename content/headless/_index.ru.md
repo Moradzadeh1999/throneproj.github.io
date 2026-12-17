@@ -14,7 +14,7 @@ toc = true
 
 В Debian 10, Ubuntu 20.04 или новее (amd64):
 
-1. Скачайте `Throne-<version>-debian-amd64.deb` со [страницы релизов](https://github.com/throneproj/Throne/releases) или подключите [репозиторий APT](@/get_started/installation.ru.md#apt-repository) (Debian 12, Ubuntu 22.04 или новее).
+1. Скачайте `Throne-<version>-debian-amd64.deb` со [страницы релизов](https://github.com/throneproj/Throne/releases) или подключите [репозиторий APT](@/get_started/installation.ru.md#apt-repository).
 2. Установите пакет и запустите службу:
 
    ```bash

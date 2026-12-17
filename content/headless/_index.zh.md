@@ -14,7 +14,7 @@ toc = true
 
 在 Debian 10、Ubuntu 20.04 或更高版本（amd64）上：
 
-1. 从[发布页面](https://github.com/throneproj/Throne/releases)下载 `Throne-<version>-debian-amd64.deb`，或者添加 [APT 软件源](@/get_started/installation.zh.md#apt-repository)（Debian 12、Ubuntu 22.04 或更高版本）。
+1. 从[发布页面](https://github.com/throneproj/Throne/releases)下载 `Throne-<version>-debian-amd64.deb`，或者添加 [APT 软件源](@/get_started/installation.zh.md#apt-repository)。
 2. 安装软件包并启动服务：
 
    ```bash

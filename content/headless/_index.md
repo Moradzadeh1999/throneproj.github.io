@@ -14,7 +14,7 @@ Typical setups: a proxy box whose mixed inbound [other devices use](@/guides/pro
 
 On Debian 10, Ubuntu 20.04 or newer (amd64):
 
-1. Download `Throne-<version>-debian-amd64.deb` from the [releases page](https://github.com/throneproj/Throne/releases), or add the [APT repository](@/get_started/installation.md#apt-repository) (Debian 12, Ubuntu 22.04 or newer).
+1. Download `Throne-<version>-debian-amd64.deb` from the [releases page](https://github.com/throneproj/Throne/releases), or add the [APT repository](@/get_started/installation.md#apt-repository).
 2. Install it and start the service:
 
    ```bash

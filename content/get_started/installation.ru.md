@@ -58,10 +58,10 @@ toc = true
 | `Throne-<version>-linux-amd64.zip`, `…-linux-arm64.zip` | Портативная копия в папке на ваш выбор |
 | `Throne-<version>-debian-amd64.deb`, `…-debian-arm64.deb` | Debian, Ubuntu, Linux Mint и другие системы на основе Debian |
 | `Throne-<version>-fedora-amd64.rpm`, `…-fedora-arm64.rpm` | Fedora и системы на основе RHEL |
-| Файлы, имена которых заканчиваются на `-system-qt.deb` или `-system-qt.rpm` | Те же пакеты, но с Qt вашей системы |
-| [APT-репозиторий](#apt-repository) и [RPM-репозиторий](#rpm-repository) | Пакеты с системным Qt, которые поддерживает в актуальном состоянии ваш менеджер пакетов |
+| [APT-репозиторий](#apt-repository) и [RPM-репозиторий](#rpm-repository) | Те же пакеты, которые поддерживает в актуальном состоянии ваш менеджер пакетов |
+| [Сборка из исходного кода](#build-linux) | Throne с Qt вашей системы |
 
-ZIP-файлы, установочный скрипт и обычные пакеты содержат собственную копию Qt, и им нужна glibc 2.28 или новее: Debian 10, Ubuntu 20.04, RHEL 8 (а также AlmaLinux и Rocky Linux 8), Raspberry Pi OS (64-bit) bullseye или новее. Пакеты `-system-qt` используют Qt 6 вашего дистрибутива, и им нужна glibc 2.34 или новее, например в Debian 12 или Ubuntu 22.04. Используйте их, если обычный пакет не запускается, например на старом процессоре, или если вы хотите, чтобы Throne использовал тему Qt вашего рабочего стола.
+ZIP-файлы, установочный скрипт, пакеты и репозитории содержат собственную копию Qt, и им нужна glibc 2.28 или новее: Debian 10, Ubuntu 20.04, RHEL 8 (а также AlmaLinux и Rocky Linux 8), Raspberry Pi OS (64-bit) bullseye или новее. Чтобы вместо этого использовать Qt 6 вашего дистрибутива, например ради темы Qt вашего рабочего стола, [соберите Throne из исходного кода](#build-linux).
 
 {% alert_warning() %}
 Не запускайте Throne через `sudo` или от имени root. Для режима Tun Throne выдает права root только своему ядру и запрашивает ваш пароль через `pkexec`. См. [Режим Tun](@/guides/tun_mode.ru.md#privileges).
@@ -103,7 +103,7 @@ sudo dnf install ./Throne-x.x.x-fedora-amd64.rpm
 
 ### APT-репозиторий {#apt-repository}
 
-Подписанный APT-репозиторий содержит пакеты с системным Qt для каждого стабильного релиза, для amd64 и arm64. Ему нужен Debian 12, Ubuntu 22.04 или новее; в более старых системах используйте обычный `.deb`.
+Подписанный APT-репозиторий содержит пакеты `.deb` для каждого стабильного релиза, для amd64 и arm64; они работают в Debian 10, Ubuntu 20.04 или новее.
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
@@ -117,9 +117,9 @@ sudo apt install throne
 
 ### RPM-репозиторий {#rpm-repository}
 
-Подписанный RPM-репозиторий содержит пакеты с системным Qt для каждого стабильного релиза, для x86_64 и aarch64. Им нужны Qt 6.5 и glibc 2.34 или новее, поэтому в RHEL 8 и его пересборках используйте обычный `.rpm`.
+Подписанный RPM-репозиторий содержит пакеты `.rpm` для каждого стабильного релиза, для x86_64 и aarch64.
 
-Fedora и RHEL 9 или новее:
+Fedora и RHEL 8 или новее:
 
 ```bash
 sudo curl -fsSLo /etc/yum.repos.d/throne.repo https://throneproj.github.io/Throne/rpm/throne.repo
@@ -136,7 +136,7 @@ sudo zypper install throne
 При первом использовании `dnf` и `zypper` просят подтвердить доверие к ключу подписи.
 
 {% alert_info() %}
-Если раньше вы установили обычный `.deb` или `.rpm`, первое обновление из репозитория заменит его пакетом с системным Qt, потому что оба пакета называются `throne`. Чтобы оставить обычный пакет, не добавляйте репозиторий.
+До версии 1.4.6 включительно в репозиториях были пакеты, использующие Qt вашей системы. Обновление до версии 1.4.7 заменяет их этими пакетами, в которые входит Qt. Чтобы и дальше использовать Qt вашей системы, удалите пакет и репозиторий и [соберите Throne из исходного кода](#build-linux).
 {% end %}
 
 ## Менеджеры пакетов {#package-managers}
@@ -195,10 +195,45 @@ nix-env -iA nixos.throne
 
 Throne состоит из двух частей: интерфейса (`Throne`, C++ и Qt) и ядра (`ThroneCore`, Go). Ядро должно лежать рядом с исполняемым файлом `Throne`.
 
+### Linux, с Qt вашей системы {#build-linux}
+
+Файл `Makefile` в репозитории Throne собирает обе части с Qt 6 вашего дистрибутива. Ему нужны CMake 3.20 или новее, компилятор C++20, Qt 6.2 или новее, Go 1.21 или новее, `protoc` и `curl`.
+
+Debian 12, Ubuntu 22.04 или новее и производные от них дистрибутивы:
+
+```bash
+sudo apt install build-essential cmake curl git golang-go protobuf-compiler qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools qt6-qpa-plugins qt6-wayland libgl-dev libx11-dev libxcb1-dev
+```
+
+Fedora:
+
+```bash
+sudo dnf install gcc-c++ cmake curl git golang protobuf-compiler qt6-qtbase-devel qt6-qttools-devel qt6-linguist qt6-qtwayland libX11-devel libxcb-devel mesa-libGL-devel vulkan-headers
+```
+
+Go в Debian 12 и Ubuntu 22.04 слишком старый: установите Go с [go.dev](https://go.dev/dl/) вместо `golang-go`. В Arch Linux [пакет `throne` из AUR](#aur) сам собирает Throne таким способом.
+
+Затем соберите и установите Throne:
+
+```bash
+git clone https://github.com/throneproj/Throne.git
+cd Throne
+make
+sudo make install
+```
+
+`make` скачивает версию Go, которая нужна Throne, если ваша старше, а также наборы правил готовых профилей маршрутизации. С `make RULESETS=0` Throne скачает их, когда они понадобятся готовому профилю. `sudo make install` устанавливает Throne в `/usr/local/lib/throne`, команду `throne` — в `/usr/local/bin` и добавляет Throne в меню приложений. Ваши данные хранятся в `~/.config/Throne`. Чтобы вместо этого установить Throne в `/usr`, выполните `sudo make install PREFIX=/usr`.
+
+Чтобы обновить Throne, снова выполните `git pull`, `make` и `sudo make install`. После этого Throne снова запрашивает права, нужные для режима Tun. `sudo make uninstall` с тем же `PREFIX` удаляет Throne и сохраняет ваши данные.
+
+### Вручную {#build-manual}
+
+В macOS и Windows или чтобы собрать обе части так же, как собираются релизы:
+
 | Часть | Требования |
 |---|---|
 | Интерфейс | CMake 3.20 или новее, компилятор C++20, Qt 6.2 или новее (Widgets, Network, LinguistTools, а в Linux также DBus), заголовочные файлы X11 и xcb для разработки в Linux |
-| Ядро | Go 1.26 или новее, `protoc`, `protoc-gen-go` и `protoc-gen-go-grpc`. CGO: в Linux — набор инструментов Chromium из cronet-go (для NaïveProxy), в macOS — инструменты командной строки Xcode. |
+| Ядро | Go 1.27 или новее, `protoc`, `protoc-gen-go` и `protoc-gen-go-grpc`. CGO: в Linux — набор инструментов Chromium из cronet-go (для NaïveProxy), в macOS — инструменты командной строки Xcode. |
 
 Соберите интерфейс. Для сборки в папке `build` нужен файл `srslist.h` — список имён наборов правил:
 

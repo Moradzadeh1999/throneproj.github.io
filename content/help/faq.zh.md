@@ -79,9 +79,9 @@ Throne 会将 sing-box 和 Xray 的 JSON 拆分为每个服务器一个配置档
 
 它们来自 [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles) 仓库，内置规则集 `geoip-…` 和 `geosite-…` 的列表也保存在那里。规则集文件本身来自 MetaCubeX meta-rules-dat、Chocolate4U Iran-sing-box-rules 和 runetfreedom russia-v2ray-rules-dat 等项目。参见[路由](@/guides/routing.zh.md#download-profiles)。
 
-## `.deb` 软件包之间有什么区别？ {#deb-variants}
+## Throne 能使用系统的 Qt 吗？ {#system-qt}
 
-普通的 `.deb` 自带一份 Qt，可在 Debian 10、Ubuntu 20.04 或更高版本上运行。`-system-qt.deb` 使用你的发行版提供的 Qt 6，需要 Debian 12、Ubuntu 22.04 或更高版本。请先使用普通软件包；如果它无法启动，例如在不支持 SSE4.2 的处理器上（[#845](https://github.com/throneproj/Throne/issues/845)），请使用 `system-qt`。arm64 和 `.rpm` 也有同样的一对软件包；参见[安装](@/get_started/installation.zh.md#linux)。
+ZIP 版、`.deb` 和 `.rpm` 软件包以及软件源都自带一份 Qt，因此从 Debian 10 和 Ubuntu 20.04 起，它们在每个发行版上的运行方式都相同。1.4.6 及更早的版本还提供 `-system-qt` 软件包。现在如果想使用你的发行版提供的 Qt 6，例如为了使用桌面环境的 Qt 主题，请[从源码构建 Throne](@/get_started/installation.zh.md#build-linux)。
 
 ## 哪些软件包是官方的？ {#third-party-packages}
 
@@ -91,7 +91,7 @@ Throne 会将 sing-box 和 Xray 的 JSON 拆分为每个服务器一个配置档
 
 - **Windows 7 SP1 和 Windows 8：** `windowslegacy64.zip`（64 位）、`windows32.zip`（32 位），或会自动选择 legacy 版本的通用安装程序。
 - **运行 macOS 11 至 14.3 的 Intel Mac：** `macoslegacy-amd64.zip`。更旧的 macOS 版本不受支持。
-- **旧版 Linux 发行版**（Debian 10、Ubuntu 20.04、RHEL 8）：ZIP、安装脚本或普通软件包。`-system-qt` 软件包和软件源需要 Debian 12、Ubuntu 22.04、RHEL 9 或更高版本。
-- **不支持 SSE4.2 的处理器：** Windows 上使用 `windowslegacy64.zip`，Linux 上使用 `-system-qt` 软件包（[#845](https://github.com/throneproj/Throne/issues/845)）。
+- **旧版 Linux 发行版**（Debian 10、Ubuntu 20.04、RHEL 8）：任意 Linux 版本、安装脚本或软件源。
+- **不支持 SSE4.2 的处理器：** Windows 上使用 `windowslegacy64.zip`。Linux 版本不需要 SSE4.2（[#845](https://github.com/throneproj/Throne/issues/845)）。
 
 [下载](@/downloads.zh.md)页面的表格列出了每个文件的最低系统要求。

@@ -19,7 +19,7 @@ Throne (ранее Nekoray) — бесплатный прокси-клиент �
 | Система | Требования | Типы пакетов |
 |---|---|---|
 | Windows | Windows 10 1809 или новее (x64, ARM64). Windows 7 SP1 или новее — с legacy-сборками (x64, 32-битная x86). | Установщик, портативный ZIP |
-| Linux | x64 или ARM64, glibc 2.28 или новее, например Debian 10, Ubuntu 20.04 или RHEL 8. Пакетам `-system-qt` нужна glibc 2.34 или новее. | Портативный ZIP, `.deb`, `.rpm`, установочный скрипт, [APT- и RPM-репозитории](@/get_started/installation.ru.md#apt-repository), [AUR](@/get_started/installation.ru.md#aur) |
+| Linux | x64 или ARM64, glibc 2.28 или новее, например Debian 10, Ubuntu 20.04 или RHEL 8. | Портативный ZIP, `.deb`, `.rpm`, установочный скрипт, [APT- и RPM-репозитории](@/get_started/installation.ru.md#apt-repository), [AUR](@/get_started/installation.ru.md#aur) |
 | macOS | macOS 14.4 или новее (Apple Silicon и Intel). macOS 11 или новее — с legacy-сборкой (Intel). | ZIP, [Homebrew](@/get_started/installation.ru.md#homebrew) |
 | Android | Android 7.0 или новее | APK |
 

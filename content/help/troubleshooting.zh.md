@@ -127,8 +127,8 @@ Get-ChildItem 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\
 
 ### Throne 无法启动 {#no-start}
 
-- **“Incompatible processor. This Qt build requires the following features: sse4.2 popcnt”（处理器不兼容，此 Qt 版本需要 sse4.2 和 popcnt 指令）：** 在 Windows 上使用 `windowslegacy64.zip`，在 Linux 上使用 `-system-qt` 软件包（[常见问题](@/help/faq.zh.md#old-systems)）。
-- **Linux：`Could not load the Qt platform plugin "xcb"`：** 如果 Throne 使用的是系统的 Qt，请安装 `libxcb-cursor0`（Debian、Ubuntu）或 `xcb-util-cursor`（Fedora、RHEL）（[#1096](https://github.com/throneproj/Throne/issues/1096)）。如果 ZIP 版或普通软件包出现此错误，请使用 `-system-qt` 软件包，它也能解决其他 Qt 错误。
+- **“Incompatible processor. This Qt build requires the following features: sse4.2 popcnt”（处理器不兼容，此 Qt 版本需要 sse4.2 和 popcnt 指令）：** 在 Windows 上使用 `windowslegacy64.zip`。在 Linux 上请更新 Throne：Linux 版本已不再需要 SSE4.2（[常见问题](@/help/faq.zh.md#old-systems)）。
+- **Linux：`Could not load the Qt platform plugin "xcb"`：** 如果 Throne 是[使用系统的 Qt 构建的](@/get_started/installation.zh.md#build-linux)，请安装 `libxcb-cursor0`（Debian、Ubuntu）或 `xcb-util-cursor`（Fedora、RHEL）（[#1096](https://github.com/throneproj/Throne/issues/1096)）。如果 ZIP 版或软件包出现此错误，请在终端中设置 `QT_DEBUG_PLUGINS=1` 后启动 Throne：输出中会指出缺少的库，你可以用包管理器安装它。
 - **macOS：“Throne is damaged and can't be opened”（Throne 已损坏，无法打开）：** Throne 没有使用 Apple 证书签名。将 `Throne.app` 移动到 `/Applications`，在“终端”（Terminal）中移除隔离标记，然后再次打开 Throne：
 
   ```bash

@@ -79,9 +79,9 @@ Throne فایل‌های JSON مربوط به sing-box و Xray را به یک ن
 
 از مخزن [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles) می‌آیند که فهرست مجموعه‌قوانین داخلی `geoip-…` و `geosite-…` را هم نگه می‌دارد. فایل‌های مجموعه‌قوانین از پروژه‌هایی مانند MetaCubeX meta-rules-dat، Chocolate4U Iran-sing-box-rules و runetfreedom russia-v2ray-rules-dat می‌آیند. [مسیریابی](@/guides/routing.fa.md#download-profiles) را ببینید.
 
-## بسته‌های `.deb` چه تفاوتی با هم دارند؟ {#deb-variants}
+## آیا Throne می‌تواند از Qt سیستم من استفاده کند؟ {#system-qt}
 
-`.deb` معمولی نسخهٔ خودش از Qt را همراه دارد و روی Debian 10، Ubuntu 20.04 یا جدیدتر اجرا می‌شود. `-system-qt.deb` از Qt 6 توزیع شما استفاده می‌کند و به Debian 12، Ubuntu 22.04 یا جدیدتر نیاز دارد. با بستهٔ معمولی شروع کنید و اگر اجرا نشد، برای مثال روی پردازنده‌های بدون SSE4.2 ([#845](https://github.com/throneproj/Throne/issues/845))، از `system-qt` استفاده کنید. همین دو گونه برای arm64 و به‌صورت `.rpm` هم وجود دارد؛ [نصب](@/get_started/installation.fa.md#linux) را ببینید.
+فایل ZIP، بسته‌های `.deb` و `.rpm` و مخزن‌ها نسخهٔ خودشان از Qt را همراه دارند، بنابراین روی همهٔ توزیع‌ها از Debian 10 و Ubuntu 20.04 به بعد یکسان اجرا می‌شوند. تا نسخهٔ 1.4.6 بسته‌های `-system-qt` هم وجود داشتند. اکنون اگر می‌خواهید Throne از Qt 6 توزیع شما استفاده کند، برای مثال برای پوستهٔ Qt محیط دسکتاپ شما، [Throne را از سورس بسازید](@/get_started/installation.fa.md#build-linux).
 
 ## کدام بسته‌ها رسمی هستند؟ {#third-party-packages}
 
@@ -91,7 +91,7 @@ Throne فایل‌های JSON مربوط به sing-box و Xray را به یک ن
 
 - **Windows 7 SP1 و Windows 8:** `windowslegacy64.zip` (64 بیتی)، `windows32.zip` (32 بیتی)، یا نصب‌کنندهٔ universal که خودش بیلد legacy را انتخاب می‌کند.
 - **Mac با پردازندهٔ Intel و macOS 11 تا 14.3:** `macoslegacy-amd64.zip`. نسخه‌های قدیمی‌تر macOS پشتیبانی نمی‌شوند.
-- **توزیع‌های قدیمی‌تر Linux** (Debian 10، Ubuntu 20.04، RHEL 8): فایل ZIP، اسکریپت نصب یا بسته‌های معمولی. بسته‌های `-system-qt` و مخزن‌ها به Debian 12، Ubuntu 22.04، RHEL 9 یا جدیدتر نیاز دارند.
-- **پردازنده‌های بدون SSE4.2:** در Windows، `windowslegacy64.zip` و در Linux، یک بستهٔ `-system-qt` ([#845](https://github.com/throneproj/Throne/issues/845)).
+- **توزیع‌های قدیمی‌تر Linux** (Debian 10، Ubuntu 20.04، RHEL 8): هر بیلد Linux، اسکریپت نصب یا مخزن‌ها.
+- **پردازنده‌های بدون SSE4.2:** در Windows، `windowslegacy64.zip`. بیلدهای Linux به SSE4.2 نیاز ندارند ([#845](https://github.com/throneproj/Throne/issues/845)).
 
 جدول صفحهٔ [دانلود](@/downloads.fa.md) حداقل سیستم لازم برای هر فایل را فهرست می‌کند.

@@ -58,10 +58,10 @@ toc = true
 | `Throne-<version>-linux-amd64.zip`、`…-linux-arm64.zip` | 放在你自选文件夹中的便携版 |
 | `Throne-<version>-debian-amd64.deb`、`…-debian-arm64.deb` | Debian、Ubuntu、Linux Mint 及其他基于 Debian 的系统 |
 | `Throne-<version>-fedora-amd64.rpm`、`…-fedora-arm64.rpm` | Fedora 及基于 RHEL 的系统 |
-| 以 `-system-qt.deb` 或 `-system-qt.rpm` 结尾的文件 | 与上面相同的软件包，但使用系统的 Qt |
-| [APT 软件源](#apt-repository)和 [RPM 软件源](#rpm-repository) | 使用系统 Qt 的软件包，由你的包管理器保持更新 |
+| [APT 软件源](#apt-repository)和 [RPM 软件源](#rpm-repository) | 与上面相同的软件包，由你的包管理器保持更新 |
+| [从源码构建](#build-linux) | 使用系统 Qt 的 Throne |
 
-ZIP 文件、安装脚本以及普通软件包自带一份 Qt，需要 glibc 2.28 或更高版本：Debian 10、Ubuntu 20.04、RHEL 8（以及 AlmaLinux 或 Rocky Linux 8）、Raspberry Pi OS（64 位）bullseye 或更新的系统。`-system-qt` 软件包使用发行版自带的 Qt 6，需要 glibc 2.34 或更高版本，例如 Debian 12 或 Ubuntu 22.04。当普通软件包无法启动时（例如处理器太旧），或者当你希望 Throne 使用桌面环境的 Qt 主题时，请使用这些软件包。
+ZIP 文件、安装脚本、软件包以及软件源都自带一份 Qt，需要 glibc 2.28 或更高版本：Debian 10、Ubuntu 20.04、RHEL 8（以及 AlmaLinux 或 Rocky Linux 8）、Raspberry Pi OS（64 位）bullseye 或更新的系统。如果想改用发行版自带的 Qt 6，例如为了使用桌面环境的 Qt 主题，请[从源码构建 Throne](#build-linux)。
 
 {% alert_warning() %}
 不要使用 `sudo` 或以 root 身份启动 Throne。为了使用 Tun 模式，Throne 只会为其核心授予 root 权限，并通过 `pkexec` 请求输入你的密码。参见 [Tun 模式](@/guides/tun_mode.zh.md#privileges)。
@@ -103,7 +103,7 @@ sudo dnf install ./Throne-x.x.x-fedora-amd64.rpm
 
 ### APT 软件源 {#apt-repository}
 
-经过签名的 APT 软件源提供每一个稳定版的使用系统 Qt 的软件包，适用于 amd64 和 arm64。它需要 Debian 12、Ubuntu 22.04 或更高版本；在更旧的系统上，请使用普通的 `.deb`。
+经过签名的 APT 软件源提供每一个稳定版的 `.deb` 软件包，适用于 amd64 和 arm64 上的 Debian 10、Ubuntu 20.04 或更高版本。
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
@@ -117,9 +117,9 @@ sudo apt install throne
 
 ### RPM 软件源 {#rpm-repository}
 
-经过签名的 RPM 软件源提供每一个稳定版的使用系统 Qt 的软件包，适用于 x86_64 和 aarch64。这些软件包需要 Qt 6.5 和 glibc 2.34 或更高版本，因此在 RHEL 8 及其重构版上，请使用普通的 `.rpm`。
+经过签名的 RPM 软件源提供每一个稳定版的 `.rpm` 软件包，适用于 x86_64 和 aarch64。
 
-Fedora 和 RHEL 9 或更高版本：
+Fedora 和 RHEL 8 或更高版本：
 
 ```bash
 sudo curl -fsSLo /etc/yum.repos.d/throne.repo https://throneproj.github.io/Throne/rpm/throne.repo
@@ -136,7 +136,7 @@ sudo zypper install throne
 首次使用时，`dnf` 和 `zypper` 会请你确认是否信任签名密钥。
 
 {% alert_info() %}
-如果你之前安装了普通的 `.deb` 或 `.rpm`，从软件源进行的第一次升级会把它替换为使用系统 Qt 的软件包，因为这两个软件包都叫 `throne`。如果想继续使用普通软件包，请不要添加软件源。
+在 1.4.6 及更早的版本中，软件源提供的是使用系统 Qt 的软件包。升级到 1.4.7 时，它们会被替换为这些自带 Qt 的软件包。如果想继续使用系统的 Qt，请卸载该软件包并删除软件源，然后[从源码构建 Throne](#build-linux)。
 {% end %}
 
 ## 包管理器 {#package-managers}
@@ -195,10 +195,45 @@ nix-env -iA nixos.throne
 
 Throne 由两部分组成：界面（`Throne`，C++ 和 Qt）和核心（`ThroneCore`，Go）。核心必须放在 `Throne` 可执行文件旁边。
 
+### Linux，使用系统的 Qt {#build-linux}
+
+Throne 仓库中的 `Makefile` 会使用发行版自带的 Qt 6 构建这两部分。它需要 CMake 3.20 或更高版本、C++20 编译器、Qt 6.2 或更高版本、Go 1.21 或更高版本，以及 `protoc` 和 `curl`。
+
+Debian 12、Ubuntu 22.04 或更高版本及其衍生发行版：
+
+```bash
+sudo apt install build-essential cmake curl git golang-go protobuf-compiler qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools qt6-qpa-plugins qt6-wayland libgl-dev libx11-dev libxcb1-dev
+```
+
+Fedora：
+
+```bash
+sudo dnf install gcc-c++ cmake curl git golang protobuf-compiler qt6-qtbase-devel qt6-qttools-devel qt6-linguist qt6-qtwayland libX11-devel libxcb-devel mesa-libGL-devel vulkan-headers
+```
+
+Debian 12 和 Ubuntu 22.04 自带的 Go 太旧：请从 [go.dev](https://go.dev/dl/) 安装 Go，以代替 `golang-go`。在 Arch Linux 上，[AUR 中的 `throne` 软件包](#aur)会以这种方式替你构建 Throne。
+
+然后构建并安装 Throne：
+
+```bash
+git clone https://github.com/throneproj/Throne.git
+cd Throne
+make
+sudo make install
+```
+
+`make` 会在你的 Go 版本较旧时下载 Throne 所需的 Go 版本，并下载现成路由配置档所用的规则集。使用 `make RULESETS=0` 时，Throne 会等到某个现成配置档需要这些规则集时再下载它们。`sudo make install` 会将 Throne 安装到 `/usr/local/lib/throne`，将 `throne` 命令安装到 `/usr/local/bin`，并将 Throne 添加到你的应用程序菜单中。你的数据保存在 `~/.config/Throne` 中。要改为安装到 `/usr`，请运行 `sudo make install PREFIX=/usr`。
+
+要更新，请再次运行 `git pull`、`make` 和 `sudo make install`。之后，Throne 会再次请求 Tun 模式所需的权限。使用相同的 `PREFIX` 运行 `sudo make uninstall` 会卸载 Throne，并保留你的数据。
+
+### 手动构建 {#build-manual}
+
+在 macOS 和 Windows 上，或者想以与官方发布版本相同的方式构建这两部分时：
+
 | 部分 | 要求 |
 |---|---|
 | 界面 | CMake 3.20 或更高版本、C++20 编译器、Qt 6.2 或更高版本（Widgets、Network、LinguistTools，在 Linux 上还需要 DBus），在 Linux 上还需要 X11 和 xcb 开发头文件 |
-| 核心 | Go 1.26 或更高版本，以及 `protoc`、`protoc-gen-go` 和 `protoc-gen-go-grpc`。CGO：Linux 上需要 cronet-go 提供的 Chromium 工具链（用于 NaïveProxy），macOS 上需要 Xcode 命令行工具。 |
+| 核心 | Go 1.27 或更高版本，以及 `protoc`、`protoc-gen-go` 和 `protoc-gen-go-grpc`。CGO：Linux 上需要 cronet-go 提供的 Chromium 工具链（用于 NaïveProxy），macOS 上需要 Xcode 命令行工具。 |
 
 构建界面。构建需要 `build` 文件夹中有 `srslist.h`，即规则集名称列表：
 
