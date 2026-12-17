@@ -35,7 +35,7 @@ Unlike the installer, a ZIP copy does not open [`throne://` links](@/advanced/de
 |---|---|
 | Apple Silicon, macOS 14.4 or newer | `Throne-<version>-macos-arm64.zip` |
 | Intel, macOS 14.4 or newer | `Throne-<version>-macos-amd64.zip` |
-| Intel, macOS 10.15 to 14.3 | `Throne-<version>-macoslegacy-amd64.zip` |
+| Intel, macOS 11 to 14.3 | `Throne-<version>-macoslegacy-amd64.zip` |
 
 Install the ZIP like this, or use [Homebrew](#homebrew), which does it for you:
 

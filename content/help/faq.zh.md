@@ -90,7 +90,7 @@ Throne 会将 sing-box 和 Xray 的 JSON 拆分为每个服务器一个配置档
 ## Windows 7、旧版 macOS、旧版 Linux 或旧处理器需要哪个版本？ {#old-systems}
 
 - **Windows 7 SP1 和 Windows 8：** `windowslegacy64.zip`（64 位）、`windows32.zip`（32 位），或会自动选择 legacy 版本的通用安装程序。
-- **运行 macOS 10.15 至 14.3 的 Intel Mac：** `macoslegacy-amd64.zip`。更旧的 macOS 版本不受支持。
+- **运行 macOS 11 至 14.3 的 Intel Mac：** `macoslegacy-amd64.zip`。更旧的 macOS 版本不受支持。
 - **旧版 Linux 发行版**（Debian 10、Ubuntu 20.04、RHEL 8）：ZIP、安装脚本或普通软件包。`-system-qt` 软件包和软件源需要 Debian 12、Ubuntu 22.04、RHEL 9 或更高版本。
 - **不支持 SSE4.2 的处理器：** Windows 上使用 `windowslegacy64.zip`，Linux 上使用 `-system-qt` 软件包（[#845](https://github.com/throneproj/Throne/issues/845)）。
 

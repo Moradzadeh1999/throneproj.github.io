@@ -35,7 +35,7 @@ toc = true
 |---|---|
 | Apple Silicon，macOS 14.4 或更高版本 | `Throne-<version>-macos-arm64.zip` |
 | Intel，macOS 14.4 或更高版本 | `Throne-<version>-macos-amd64.zip` |
-| Intel，macOS 10.15 至 14.3 | `Throne-<version>-macoslegacy-amd64.zip` |
+| Intel，macOS 11 至 14.3 | `Throne-<version>-macoslegacy-amd64.zip` |
 
 按以下步骤安装 ZIP，或者使用 [Homebrew](#homebrew)，它会替你完成这些步骤：
 

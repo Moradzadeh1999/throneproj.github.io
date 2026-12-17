@@ -90,7 +90,7 @@ The official ones are the files on the [GitHub releases page](https://github.com
 ## Which build do I need for Windows 7, old macOS, an old Linux system or an old processor? {#old-systems}
 
 - **Windows 7 SP1 and 8:** `windowslegacy64.zip` (64-bit), `windows32.zip` (32-bit), or the universal installer, which picks the legacy build by itself.
-- **Intel Macs on macOS 10.15 to 14.3:** `macoslegacy-amd64.zip`. Older macOS versions are not supported.
+- **Intel Macs on macOS 11 to 14.3:** `macoslegacy-amd64.zip`. Older macOS versions are not supported.
 - **Older Linux distributions** (Debian 10, Ubuntu 20.04, RHEL 8): the ZIP, the install script or the normal packages. The `-system-qt` packages and the repositories need Debian 12, Ubuntu 22.04, RHEL 9 or newer.
 - **Processors without SSE4.2:** `windowslegacy64.zip` on Windows, a `-system-qt` package on Linux ([#845](https://github.com/throneproj/Throne/issues/845)).
 

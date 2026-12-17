@@ -90,7 +90,7 @@ Throne فایل‌های JSON مربوط به sing-box و Xray را به یک ن
 ## برای Windows 7، macOS قدیمی، یک سیستم Linux قدیمی یا پردازندهٔ قدیمی به کدام بیلد نیاز دارم؟ {#old-systems}
 
 - **Windows 7 SP1 و Windows 8:** `windowslegacy64.zip` (64 بیتی)، `windows32.zip` (32 بیتی)، یا نصب‌کنندهٔ universal که خودش بیلد legacy را انتخاب می‌کند.
-- **Mac با پردازندهٔ Intel و macOS 10.15 تا 14.3:** `macoslegacy-amd64.zip`. نسخه‌های قدیمی‌تر macOS پشتیبانی نمی‌شوند.
+- **Mac با پردازندهٔ Intel و macOS 11 تا 14.3:** `macoslegacy-amd64.zip`. نسخه‌های قدیمی‌تر macOS پشتیبانی نمی‌شوند.
 - **توزیع‌های قدیمی‌تر Linux** (Debian 10، Ubuntu 20.04، RHEL 8): فایل ZIP، اسکریپت نصب یا بسته‌های معمولی. بسته‌های `-system-qt` و مخزن‌ها به Debian 12، Ubuntu 22.04، RHEL 9 یا جدیدتر نیاز دارند.
 - **پردازنده‌های بدون SSE4.2:** در Windows، `windowslegacy64.zip` و در Linux، یک بستهٔ `-system-qt` ([#845](https://github.com/throneproj/Throne/issues/845)).
 
