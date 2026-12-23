@@ -37,6 +37,27 @@ If Windows Mobile Hotspot or Internet Connection Sharing shares your normal netw
 2. In Windows, open `Settings` → `Mobile hotspot` → `Share my internet connection from` and choose `throne-tun`, which exists only while `Tun mode` is on.
 3. Turn on the hotspot.
 
+**If `throne-tun` is missing from Windows Settings.** Windows classifies `throne-tun` as `LocalAccess` ("No Internet access") because it uses split routes instead of a default gateway, so the Mobile hotspot dropdown hides it. On modern Wi-Fi 7 / WDI drivers (`Hosted network supported : No`), `ncpa.cpl` also does not expose the hotspot's virtual adapter for classic Internet Connection Sharing. Start the hotspot directly from `throne-tun` in PowerShell instead (with Mobile Hotspot off and `Tun mode` on):
+
+```powershell
+[Windows.Networking.Connectivity.NetworkInformation,Windows.Networking.Connectivity,ContentType=WindowsRuntime] | Out-Null
+[Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager,Windows.Networking.NetworkOperators,ContentType=WindowsRuntime] | Out-Null
+
+$tunProfile = [Windows.Networking.Connectivity.NetworkInformation]::GetConnectionProfiles() |
+    Where-Object { $_.ProfileName -eq "throne-tun" } | Select-Object -First 1
+$mgr = [Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager]::CreateFromConnectionProfile($tunProfile)
+$mgr.StartTetheringAsync()
+```
+
+This works over both Wi-Fi and Ethernet uplinks and leaves forwarding disabled on the physical adapter. To stop the hotspot, run `$mgr.StopTetheringAsync()`, and check the forwarding state with:
+
+```powershell
+Get-NetIPInterface -AddressFamily IPv4 | Select-Object InterfaceAlias, Forwarding, ConnectionState
+```
+
+- Avoid toggling Mobile Hotspot in Windows Settings afterward, because it switches the source back to your physical adapter.
+- If `Forwarding` is still `Enabled` on your physical adapter (for example `Wi-Fi` or `Ethernet`), turn it off in an elevated PowerShell: `Set-NetIPInterface -InterfaceAlias "Wi-Fi" -AddressFamily IPv4 -Forwarding Disabled`.
+
 If this does not work, turn the hotspot off while you use `Tun mode`, or let the devices use the [proxy port](#share-with-devices).
 
 ## Voice calls and games {#calls-and-games}

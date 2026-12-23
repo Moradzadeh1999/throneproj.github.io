@@ -37,6 +37,27 @@ suffix:example.com
 2. در Windows، `Settings` → `Mobile hotspot` → `Share my internet connection from` را باز کنید و `throne-tun` را انتخاب کنید؛ این آداپتور فقط تا وقتی `حالت Tun` (Tun mode) روشن است وجود دارد.
 3. هات‌اسپات را روشن کنید.
 
+**اگر `throne-tun` در تنظیمات Windows دیده نمی‌شود.** Windows آداپتور `throne-tun` را به‌عنوان `LocalAccess` («No Internet access») دسته‌بندی می‌کند، چون به‌جای درگاه پیش‌فرض از مسیرهای مجزا (split routes) استفاده می‌کند؛ بنابراین فهرست هات‌اسپات موبایل آن را پنهان می‌کند. روی درایورهای جدید Wi-Fi 7 / WDI (`Hosted network supported : No`)، پنجرهٔ `ncpa.cpl` هم آداپتور مجازی هات‌اسپات را برای اشتراک‌گذاری کلاسیک اینترنت (Internet Connection Sharing) نمایش نمی‌دهد. در این حالت، در حالی که هات‌اسپات موبایل خاموش و `حالت Tun` (Tun mode) روشن است، هات‌اسپات را مستقیم از `throne-tun` در PowerShell آغاز کنید:
+
+```powershell
+[Windows.Networking.Connectivity.NetworkInformation,Windows.Networking.Connectivity,ContentType=WindowsRuntime] | Out-Null
+[Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager,Windows.Networking.NetworkOperators,ContentType=WindowsRuntime] | Out-Null
+
+$tunProfile = [Windows.Networking.Connectivity.NetworkInformation]::GetConnectionProfiles() |
+    Where-Object { $_.ProfileName -eq "throne-tun" } | Select-Object -First 1
+$mgr = [Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager]::CreateFromConnectionProfile($tunProfile)
+$mgr.StartTetheringAsync()
+```
+
+این روش روی هر دو اتصال Wi-Fi و Ethernet کار می‌کند و IPv4 forwarding را روی آداپتور فیزیکی خاموش نگه می‌دارد. برای توقف هات‌اسپات، `$mgr.StopTetheringAsync()` را اجرا کنید و وضعیت forwarding را با این دستور بررسی کنید:
+
+```powershell
+Get-NetIPInterface -AddressFamily IPv4 | Select-Object InterfaceAlias, Forwarding, ConnectionState
+```
+
+- پس از آن هات‌اسپات را از تنظیمات Windows خاموش و روشن نکنید، چون منبع اشتراک‌گذاری دوباره به آداپتور فیزیکی برمی‌گردد.
+- اگر `Forwarding` همچنان روی آداپتور فیزیکی (برای نمونه `Wi-Fi` یا `Ethernet`) برابر با `Enabled` است، آن را در یک PowerShell با دسترسی Administrator خاموش کنید: `Set-NetIPInterface -InterfaceAlias "Wi-Fi" -AddressFamily IPv4 -Forwarding Disabled`.
+
 اگر این راه‌حل کار نکرد، هنگام استفاده از `حالت Tun` (Tun mode) هات‌اسپات را خاموش کنید، یا بگذارید دستگاه‌ها از [پورت پروکسی](#share-with-devices) استفاده کنند.
 
 ## تماس‌های صوتی و بازی‌ها {#calls-and-games}
