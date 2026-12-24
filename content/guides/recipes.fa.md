@@ -37,7 +37,7 @@ suffix:example.com
 2. در Windows، `Settings` → `Mobile hotspot` → `Share my internet connection from` را باز کنید و `throne-tun` را انتخاب کنید؛ این آداپتور فقط تا وقتی `حالت Tun` (Tun mode) روشن است وجود دارد.
 3. هات‌اسپات را روشن کنید.
 
-**اگر `throne-tun` در تنظیمات Windows دیده نمی‌شود.** Windows آداپتور `throne-tun` را به‌عنوان `LocalAccess` («No Internet access») دسته‌بندی می‌کند، چون به‌جای درگاه پیش‌فرض از مسیرهای مجزا (split routes) استفاده می‌کند؛ بنابراین فهرست هات‌اسپات موبایل آن را پنهان می‌کند. روی درایورهای جدید Wi-Fi 7 / WDI (`Hosted network supported : No`)، پنجرهٔ `ncpa.cpl` هم آداپتور مجازی هات‌اسپات را برای اشتراک‌گذاری کلاسیک اینترنت (Internet Connection Sharing) نمایش نمی‌دهد. در این حالت، در حالی که هات‌اسپات موبایل خاموش و `حالت Tun` (Tun mode) روشن است، هات‌اسپات را مستقیم از `throne-tun` در PowerShell آغاز کنید:
+**اگر `throne-tun` در تنظیمات Windows دیده نمی‌شود.** گاهی Windows آداپتور `throne-tun` را «No Internet access» علامت می‌زند و آن را در فهرست نشان نمی‌دهد. در این حالت هات‌اسپات را مستقیم از `throne-tun` آغاز کنید: در حالی که هات‌اسپات موبایل خاموش و `حالت Tun` (Tun mode) روشن است، این دستورها را در Windows PowerShell (`powershell.exe`) اجرا کنید؛ در PowerShell 7 کار نمی‌کنند:
 
 ```powershell
 [Windows.Networking.Connectivity.NetworkInformation,Windows.Networking.Connectivity,ContentType=WindowsRuntime] | Out-Null
@@ -49,7 +49,7 @@ $mgr = [Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager]::Cr
 $mgr.StartTetheringAsync()
 ```
 
-این روش روی هر دو اتصال Wi-Fi و Ethernet کار می‌کند و IPv4 forwarding را روی آداپتور فیزیکی خاموش نگه می‌دارد. برای توقف هات‌اسپات، `$mgr.StopTetheringAsync()` را اجرا کنید و وضعیت forwarding را با این دستور بررسی کنید:
+این روش روی هر دو اتصال Wi-Fi و Ethernet کار می‌کند و IPv4 forwarding را روی آداپتور فیزیکی خاموش نگه می‌دارد. برای توقف هات‌اسپات، `$mgr.StopTetheringAsync()` را در همان پنجرهٔ PowerShell اجرا کنید و وضعیت forwarding را با این دستور بررسی کنید:
 
 ```powershell
 Get-NetIPInterface -AddressFamily IPv4 | Select-Object InterfaceAlias, Forwarding, ConnectionState

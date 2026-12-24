@@ -37,7 +37,7 @@ suffix:example.com
 2. В Windows откройте `Параметры` (Settings) → `Мобильный хот-спот` (Mobile hotspot) → `Совместное использование интернет-соединения` (Share my internet connection from) и выберите `throne-tun`. Этот адаптер существует, только пока включён `Режим TUN`.
 3. Включите хот-спот.
 
-**Если `throne-tun` отсутствует в параметрах Windows.** Windows определяет `throne-tun` как `LocalAccess` («No Internet access»), поскольку тот использует раздельные маршруты вместо шлюза по умолчанию, поэтому выпадающий список мобильного хот-спота скрывает его. На современных драйверах Wi-Fi 7 / WDI (`Hosted network supported : No`) оснастка `ncpa.cpl` также не показывает виртуальный адаптер хот-спота для классического общего доступа к Интернету (Internet Connection Sharing). Вместо этого запустите хот-спот напрямую от `throne-tun` через PowerShell (при выключенном мобильном хот-споте и включённом `Режим TUN`):
+**Если `throne-tun` отсутствует в параметрах Windows.** Иногда Windows помечает `throne-tun` как «No Internet access» и не показывает его в списке. В этом случае запустите хот-спот напрямую от `throne-tun`: при выключенном мобильном хот-споте и включённом `Режим TUN` выполните эти команды в Windows PowerShell (`powershell.exe`), в PowerShell 7 они не работают:
 
 ```powershell
 [Windows.Networking.Connectivity.NetworkInformation,Windows.Networking.Connectivity,ContentType=WindowsRuntime] | Out-Null
@@ -49,7 +49,7 @@ $mgr = [Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager]::Cr
 $mgr.StartTetheringAsync()
 ```
 
-Этот способ работает как через Wi-Fi, так и через Ethernet и оставляет пересылку IPv4 выключенной на физическом адаптере. Чтобы остановить хот-спот, выполните `$mgr.StopTetheringAsync()`, а проверить состояние пересылки можно командой:
+Этот способ работает как через Wi-Fi, так и через Ethernet и оставляет пересылку IPv4 выключенной на физическом адаптере. Чтобы остановить хот-спот, выполните `$mgr.StopTetheringAsync()` в том же окне PowerShell, а проверить состояние пересылки можно командой:
 
 ```powershell
 Get-NetIPInterface -AddressFamily IPv4 | Select-Object InterfaceAlias, Forwarding, ConnectionState

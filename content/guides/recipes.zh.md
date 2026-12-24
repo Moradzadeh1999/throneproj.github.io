@@ -37,7 +37,7 @@ suffix:example.com
 2. 在 Windows 中打开 `设置`（Settings）→ `移动热点`（Mobile hotspot）→ `从以下位置共享我的 Internet 连接`（Share my internet connection from），然后选择 `throne-tun`。该网卡仅在 `Tun 模式` 开启时存在。
 3. 开启热点。
 
-**如果 Windows 设置中没有显示 `throne-tun`。** 由于 `throne-tun` 使用分流路由而不是默认网关，Windows 会将其识别为 `LocalAccess`（“No Internet access”），因此移动热点下拉列表会隐藏它。在较新的 Wi-Fi 7 / WDI 驱动（`Hosted network supported : No`）上，`ncpa.cpl` 也不会显示用于传统 Internet 连接共享（Internet Connection Sharing）的热点虚拟网卡。请改用 PowerShell 直接基于 `throne-tun` 启动热点（先关闭移动热点，并保持 `Tun 模式` 开启）：
+**如果 Windows 设置中没有显示 `throne-tun`。** Windows 有时会将 `throne-tun` 标记为“No Internet access”，因此不在列表中显示它。此时请直接基于 `throne-tun` 启动热点：先关闭移动热点，并保持 `Tun 模式` 开启，然后在 Windows PowerShell（`powershell.exe`）中运行以下命令，它们在 PowerShell 7 中无法使用：
 
 ```powershell
 [Windows.Networking.Connectivity.NetworkInformation,Windows.Networking.Connectivity,ContentType=WindowsRuntime] | Out-Null
@@ -49,7 +49,7 @@ $mgr = [Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager]::Cr
 $mgr.StartTetheringAsync()
 ```
 
-此方法同时适用于 Wi-Fi 和 Ethernet 上行连接，并会在物理网卡上保持转发关闭。要停止热点，请运行 `$mgr.StopTetheringAsync()`；要检查转发状态，请运行：
+此方法同时适用于 Wi-Fi 和 Ethernet 上行连接，并会在物理网卡上保持转发关闭。要停止热点，请在同一个 PowerShell 窗口中运行 `$mgr.StopTetheringAsync()`；要检查转发状态，请运行：
 
 ```powershell
 Get-NetIPInterface -AddressFamily IPv4 | Select-Object InterfaceAlias, Forwarding, ConnectionState

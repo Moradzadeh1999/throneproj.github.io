@@ -37,7 +37,7 @@ If Windows Mobile Hotspot or Internet Connection Sharing shares your normal netw
 2. In Windows, open `Settings` → `Mobile hotspot` → `Share my internet connection from` and choose `throne-tun`, which exists only while `Tun mode` is on.
 3. Turn on the hotspot.
 
-**If `throne-tun` is missing from Windows Settings.** Windows classifies `throne-tun` as `LocalAccess` ("No Internet access") because it uses split routes instead of a default gateway, so the Mobile hotspot dropdown hides it. On modern Wi-Fi 7 / WDI drivers (`Hosted network supported : No`), `ncpa.cpl` also does not expose the hotspot's virtual adapter for classic Internet Connection Sharing. Start the hotspot directly from `throne-tun` in PowerShell instead (with Mobile Hotspot off and `Tun mode` on):
+**If `throne-tun` is missing from Windows Settings.** Windows sometimes marks `throne-tun` as "No Internet access" and leaves it out of the list. Start the hotspot directly from `throne-tun` instead: with Mobile Hotspot off and `Tun mode` on, run this in Windows PowerShell (`powershell.exe`), as it does not work in PowerShell 7:
 
 ```powershell
 [Windows.Networking.Connectivity.NetworkInformation,Windows.Networking.Connectivity,ContentType=WindowsRuntime] | Out-Null
@@ -49,7 +49,7 @@ $mgr = [Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager]::Cr
 $mgr.StartTetheringAsync()
 ```
 
-This works over both Wi-Fi and Ethernet uplinks and leaves forwarding disabled on the physical adapter. To stop the hotspot, run `$mgr.StopTetheringAsync()`, and check the forwarding state with:
+This works over both Wi-Fi and Ethernet uplinks and leaves forwarding disabled on the physical adapter. To stop the hotspot, run `$mgr.StopTetheringAsync()` in the same PowerShell window, and check the forwarding state with:
 
 ```powershell
 Get-NetIPInterface -AddressFamily IPv4 | Select-Object InterfaceAlias, Forwarding, ConnectionState
